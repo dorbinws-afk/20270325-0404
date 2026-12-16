@@ -1,1688 +1,1782 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-HK" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2027 巴黎 &amp; 芬蘭極光之旅 (3/25 - 4/4)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-page: #F8FAFC;
-      --bg-card: #FFFFFF;
-      --text-main: #0F172A;
-      --text-sub: #475569;
-      --text-muted: #64748B;
-      --border-light: #E2E8F0;
-      --primary: #1D4ED8;
-      --primary-bg: #EFF6FF;
-      --emerald: #047857;
-      --emerald-bg: #ECFDF5;
-      --rose: #BE123C;
-      --rose-bg: #FFF1F2;
-      --amber: #B45309;
-      --amber-bg: #FFFBEB;
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 15px;
-    }
-
-    body {
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.55;
-      padding-bottom: 48px;
-      overflow-x: hidden;
-    }
-
-    /* Sticky Top Header */
-    .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    .header-inner {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .title-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px 8px;
-    }
-
-    .trip-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-    }
-
-    .trip-dates {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: var(--primary-bg);
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #BFDBFE;
-    }
-
-    /* 4 Main Tabs */
-    .main-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 0 12px;
-      gap: 4px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .tab-btn {
-      appearance: none;
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      padding: 10px 4px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: center;
-    }
-
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-      font-weight: 700;
-    }
-
-    /* Horizontal Date Quick-Jump Bar */
-    .date-jump-bar {
-      display: flex;
-      overflow-x: auto;
-      padding: 10px 14px;
-      gap: 8px;
-      scrollbar-width: none;
-    }
-
-    .date-jump-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .date-pill {
-      flex-shrink: 0;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      background: #F1F5F9;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid #E2E8F0;
-      transition: all 0.15s ease;
-    }
-
-    .date-pill:hover,
-    .date-pill:active {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
-    }
-
-    .date-pill.paris {
-      border-left: 3px solid #2563EB;
-    }
-
-    .date-pill.finland {
-      border-left: 3px solid #059669;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px 14px;
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Day Cards */
-    .day-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      margin-bottom: 20px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-      scroll-margin-top: 145px;
-      overflow: hidden;
-    }
-
-    .day-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .day-header.paris-theme {
-      background: #F8FAFC;
-      border-left: 5px solid #1D4ED8;
-    }
-
-    .day-header.finland-theme {
-      background: #F8FAFC;
-      border-left: 5px solid #047857;
-    }
-
-    .day-header.transit-theme {
-      background: #F8FAFC;
-      border-left: 5px solid #475569;
-    }
-
-    .day-date-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-sub);
-      display: block;
-    }
-
-    .day-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-top: 2px;
-    }
-
-    .region-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .region-paris {
-      background: var(--primary-bg);
-      color: var(--primary);
-    }
-
-    .region-finland {
-      background: var(--emerald-bg);
-      color: var(--emerald);
-    }
-
-    .region-transit {
-      background: #F1F5F9;
-      color: #334155;
-    }
-
-    /* Timeline Items */
-    .timeline {
-      padding: 14px 16px;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 16px;
-      padding-bottom: 16px;
-      border-left: 2px solid #CBD5E1;
-    }
-
-    .timeline-item:last-child {
-      padding-bottom: 0;
-      border-left-color: transparent;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -6px;
-      top: 5px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 2.5px solid #3B82F6;
-    }
-
-    .timeline-item.finland-dot::before {
-      border-color: #059669;
-    }
-
-    .timeline-item.wedding-dot::before {
-      border-color: #E11D48;
-    }
-
-    .time-pill {
-      display: inline-block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #1E293B;
-      background: #F1F5F9;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 4px;
-    }
-
-    .event-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .event-desc {
-      font-size: 0.92rem;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-
-    .transit-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #0369A1;
-      background: #F0F9FF;
-      border: 1px solid #BAE6FD;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .map-btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .map-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #1D4ED8;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      padding: 6px 11px;
-      border-radius: 8px;
-      transition: background 0.15s ease;
-    }
-
-    .map-btn:hover,
-    .map-btn:active {
-      background: #DBEAFE;
-    }
-
-    /* Split Track Boxes for 3/28 */
-    .split-box {
-      margin: 12px 0;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-light);
-    }
-
-    .split-box.shared {
-      background: #F8FAFC;
-      border-color: #CBD5E1;
-    }
-
-    .split-box.bobo {
-      background: var(--rose-bg);
-      border-color: #FECDD3;
-    }
-
-    .split-box.friends {
-      background: #EFF6FF;
-      border-color: #BFDBFE;
-    }
-
-    .split-header {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .split-box.bobo .split-header {
-      color: var(--rose);
-    }
-
-    .split-box.friends .split-header {
-      color: var(--primary);
-    }
-
-    /* Dinner Options Box on 3/31 */
-    .dinner-options {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-card {
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .option-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #92400E;
-    }
-
-    .option-desc {
-      font-size: 0.86rem;
-      color: #78350F;
-      margin: 4px 0 6px;
-    }
-
-    /* Section Cards for Tab 2, 3, 4 */
-    .section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-    }
-
-    .section-heading {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .info-row {
-      padding: 12px;
-      border-radius: 10px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      margin-bottom: 10px;
-    }
-
-    .info-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .info-badge {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: #E2E8F0;
-      color: #1E293B;
-      margin-bottom: 4px;
-    }
-
-    .info-main {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .info-sub {
-      font-size: 0.86rem;
-      color: var(--text-sub);
-      margin-top: 2px;
-    }
-
-    /* Checklist Styling */
-    .check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .check-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .check-label:hover {
-      background: #F1F5F9;
-    }
-
-    .check-label input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      margin-top: 2px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .check-label input[type="checkbox"]:checked + .check-text {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .check-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      display: block;
-      color: var(--text-main);
-    }
-
-    .check-note {
-      font-size: 0.84rem;
-      color: var(--text-sub);
-      display: block;
-      margin-top: 2px;
-    }
-
-    /* Custom Gift Form */
-    .gift-form {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-      background: #F8FAFC;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #E2E8F0;
-    }
-
-    @media (min-width: 520px) {
-      .gift-form-row {
-        display: grid;
-        grid-template-columns: 1fr 1.5fr;
-        gap: 8px;
-      }
-    }
-
-    .gift-form-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .text-input {
-      width: 100%;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      background: #FFFFFF;
-      color: var(--text-main);
-    }
-
-    .text-input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .add-btn {
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: var(--primary);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .add-btn:active {
-      opacity: 0.9;
-    }
-
-    .custom-gift-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-    }
-
-    .del-btn {
-      background: transparent;
-      border: none;
-      color: #94A3B8;
-      font-size: 1rem;
-      padding: 4px 8px;
-      cursor: pointer;
-    }
-
-    .del-btn:hover {
-      color: var(--rose);
-    }
-
-    /* Weather Table */
-    .weather-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    .weather-table th,
-    .weather-table td {
-      text-align: left;
-      padding: 10px 10px;
-      border-bottom: 1px solid #E2E8F0;
-    }
-
-    .weather-table th {
-      background: #F1F5F9;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0F172A;
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇫🇷✈️ 2027 巴黎與芬蘭跨國度假完整行程總表（3/25 - 4/4）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        paris: {
+                            gold: '#C5A059',
+                            goldLight: '#F4EFE6',
+                            navy: '#1B263B',
+                            slate: '#415A77'
+                        },
+                        nordic: {
+                            aurora: '#10B981',
+                            auroraLight: '#ECFDF5',
+                            night: '#0B132B',
+                            ice: '#3A506B',
+                            teal: '#0D9488'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂滾動條與細節樣式 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 登機證鋸齒虛線效果 */
+        .ticket-divider {
+            position: relative;
+        }
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background-color: #f8fafc;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .ticket-divider::before {
+            left: -9px;
+            box-shadow: inset -2px 0 3px rgba(0,0,0,0.05);
+        }
+        .ticket-divider::after {
+            right: -9px;
+            box-shadow: inset 2px 0 3px rgba(0,0,0,0.05);
+        }
+        /* 雙漸層 Hero 背景 */
+        .hero-gradient {
+            background: linear-gradient(135deg, #1B263B 0%, #273755 42%, #0D3B4C 72%, #0B132B 100%);
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
 
-  <!-- Sticky Top Navigation -->
-  <header class="top-header">
-    <div class="header-inner">
-      <div class="title-bar">
-        <div class="trip-title">2027 巴黎 &amp; 芬蘭極光之旅</div>
-        <span class="trip-dates">2027/03/25 - 04/04</span>
-      </div>
+    <!-- 頂部 Hero Banner -->
+    <header class="hero-gradient text-white relative overflow-hidden shadow-xl">
+        <!-- 裝飾光暈 -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
 
-      <!-- 4 Main Navigation Tabs -->
-      <nav class="main-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="tab-itinerary" onclick="switchTab('tab-itinerary')">📅 每日行程</button>
-        <button class="tab-btn" data-tab="tab-transit" onclick="switchTab('tab-transit')">✈️ 交通與住宿</button>
-        <button class="tab-btn" data-tab="tab-souvenirs" onclick="switchTab('tab-souvenirs')">🎁 手信清單</button>
-        <button class="tab-btn" data-tab="tab-packing" onclick="switchTab('tab-packing')">🧳 行李與穿搭</button>
-      </nav>
-
-      <!-- Quick Date Jump Bar (Visible on Itinerary Tab) -->
-      <div id="date-jump-bar" class="date-jump-bar">
-        <a href="#day-0325" class="date-pill">3/25 出發</a>
-        <a href="#day-0326" class="date-pill paris">3/26 巴黎</a>
-        <a href="#day-0327" class="date-pill paris">3/27 迪士尼</a>
-        <a href="#day-0328" class="date-pill paris">3/28 婚禮/瑪黑</a>
-        <a href="#day-0329" class="date-pill finland">3/29 飛赫爾辛基</a>
-        <a href="#day-0330" class="date-pill finland">3/30 聖誕老人村</a>
-        <a href="#day-0331" class="date-pill finland">3/31 破冰船/生日</a>
-        <a href="#day-0401" class="date-pill finland">4/1 雪地冒險</a>
-        <a href="#day-0402" class="date-pill finland">4/2 夜車返赫</a>
-        <a href="#day-0403" class="date-pill finland">4/3 赫爾辛基</a>
-        <a href="#day-0404" class="date-pill">4/4 返港</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- ==================== TAB 1: 每日行程 ==================== -->
-    <section id="tab-itinerary" class="tab-panel active">
-
-      <!-- 3/25 -->
-      <article id="day-0325" class="day-card">
-        <div class="day-header transit-theme">
-          <div>
-            <span class="day-date-badge">2027年3月25日 (四) · Day 1</span>
-            <h2 class="day-title">出發日：香港 ➔ 赫爾辛基</h2>
-          </div>
-          <span class="region-tag region-transit">✈️ 啟程</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="time-pill">18:45</span>
-            <div class="event-title">抵達香港國際機場 (HKG) T1 辦理登機</div>
-            <p class="event-desc">預留充足時間辦理行李直掛巴黎及出境安檢手續。</p>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (HKG 機場)</a>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                    <span>🇫🇷</span> 浪漫巴黎
+                </span>
+                <span class="text-slate-400 text-xs">×</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                    <span>🇫🇮</span> 極光北極圈
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200 ml-auto sm:ml-2">
+                    <i class="fa-regular fa-calendar"></i> 11日10夜 ‧ 跨國度假
+                </span>
             </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">21:45 - 05:45+1</span>
-            <div class="event-title">搭乘芬蘭航空 AY100 直飛赫爾辛基</div>
-            <div class="transit-note">✈️ 飛行時間約 13 小時（機上過夜休息）</div>
-          </div>
-        </div>
-      </article>
 
-      <!-- 3/26 -->
-      <article id="day-0326" class="day-card">
-        <div class="day-header paris-theme">
-          <div>
-            <span class="day-date-badge">2027年3月26日 (五) · Day 2</span>
-            <h2 class="day-title">抵達巴黎 · 羅浮宮與皇家甜點</h2>
-          </div>
-          <span class="region-tag region-paris">🇫🇷 巴黎</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="time-pill">05:45 - 07:40</span>
-            <div class="event-title">赫爾辛基機場 (HEL) 轉機過申根入境海關</div>
-            <div class="transit-note">⏱️ 轉機時間 1 小時 55 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Helsinki+Airport" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (HEL 機場)</a>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-3">
+                2027 巴黎與芬蘭跨國度假<span class="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-emerald-300">完整行程總表</span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mb-7 leading-relaxed">
+                2027年3月25日（四）至 4月4日（日）｜從塞納河畔、波波城堡婚禮到羅凡尼米北極圈破冰船與慶生夜。點擊行程中任何 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-white text-xs font-medium"><i class="fa-solid fa-location-dot text-rose-400"></i> 地點膠囊</span> 即可一鍵開啟 Google Maps 導航！
+            </p>
+
+            <!-- 快速導航按鈕 -->
+            <div class="flex flex-wrap gap-3">
+                <a href="#transport-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 font-semibold text-sm shadow-md hover:bg-amber-50 transition active:scale-95">
+                    <i class="fa-solid fa-plane-departure text-amber-600"></i>
+                    <span>跨國航班與夜臥列車 (6段)</span>
+                </a>
+                <a href="#hotel-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium text-sm backdrop-blur-sm border border-white/20 transition active:scale-95">
+                    <i class="fa-solid fa-hotel text-emerald-300"></i>
+                    <span>酒店住宿資訊</span>
+                </a>
+                <a href="#timeline-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-md transition active:scale-95">
+                    <i class="fa-solid fa-route"></i>
+                    <span>每日行程時間軸</span>
+                </a>
             </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">07:40 - 09:50</span>
-            <div class="event-title">搭乘 AY1571 飛往巴黎戴高樂機場 (CDG 2B)</div>
-            <div class="transit-note">✈️ 飛行時間約 3 小時 10 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Paris+Charles+de+Gaulle+Airport+Terminal+2B" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (CDG 2B)</a>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">10:30 - 11:30</span>
-            <div class="event-title">前往市中心酒店寄存行李：Citadines Les Halles Paris</div>
-            <div class="transit-note">🚆 RER B 線從 CDG 直達 Châtelet - Les Halles 站（車程約 35 分鐘）➔ 步行約 2 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Citadines+Les+Halles+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Citadines 酒店)</a>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">11:45 - 12:30</span>
-            <div class="event-title">皇家甜點名店 Stohrer 買銅模可麗露 &amp; 蘭姆酒巴巴</div>
-            <div class="transit-note">🚶 從酒店步行約 4 分鐘（51 Rue Montorgueil）</div>
-            <p class="event-desc">創立於 1730 年的巴黎最古老甜點店，必試現烤酥脆可麗露 (Canelé)。</p>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Stohrer+51+Rue+Montorgueil+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Stohrer)</a>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">12:30 - 14:00</span>
-            <div class="event-title">蒙托格伊美食街 (Rue Montorgueil) 享用經典法式午餐</div>
-            <div class="transit-note">🚶 步行約 1 分鐘（即在 Stohrer 所在行人街）</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Rue+Montorgueil+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Rue Montorgueil)</a>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">14:30 - 17:30</span>
-            <div class="event-title">羅浮宮外圍金字塔打卡 &amp; 杜樂麗花園散步</div>
-            <div class="transit-note">🚶 從酒店/美食街步行約 10 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Louvre+Museum+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (羅浮宮)</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=Jardin+des+Tuileries+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (杜樂麗花園)</a>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">18:30 - 20:30</span>
-            <div class="event-title">塞納河畔或酒店周邊享用油封鴨 / 法式洋蔥湯晚餐</div>
-            <div class="transit-note">🚶 步行約 5-10 分鐘返回 Châtelet 區，早點休息調時差</div>
-          </div>
         </div>
-      </article>
+    </header>
 
-      <!-- 3/27 -->
-      <article id="day-0327" class="day-card">
-        <div class="day-header paris-theme">
-          <div>
-            <span class="day-date-badge">2027年3月27日 (六) · Day 3</span>
-            <h2 class="day-title">巴黎迪士尼樂園全日狂歡</h2>
-          </div>
-          <span class="region-tag region-paris">🇫🇷 巴黎</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="time-pill">08:00 - 09:00</span>
-            <div class="event-title">出發前往巴黎迪士尼樂園 (Disneyland Paris)</div>
-            <div class="transit-note">🚆 Châtelet - Les Halles 站搭 RER A 線（往 Marne-la-Vallée - Chessy 方向）直達園區門口，車程約 40-45 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Disneyland+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (巴黎迪士尼)</a>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- 1. 跨國航班與 VR 夜臥列車總覽卡片區 -->
+        <section id="transport-section" class="scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">INTERCONTINENTAL & OVERNIGHT RAIL</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2 mt-0.5">
+                        <span>✈️</span> 跨國航班與 VR 夜臥列車精確時刻
+                    </h2>
+                </div>
+                <p class="text-xs text-slate-500">點擊車站或機場標籤可直接開啟 Google Maps 位置</p>
             </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">09:30 - 21:00</span>
-            <div class="event-title">暢玩雙園區 (Disneyland Park &amp; Walt Disney Studios)</div>
-            <p class="event-desc">必玩料理鼠王 4D、復仇者聯盟過山車、巨雷山及打卡粉紅睡美人城堡。</p>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">21:00 - 21:30</span>
-            <div class="event-title">觀賞睡美人城堡夜間燈光煙花匯演 (Disney Illuminations)</div>
-          </div>
-          <div class="timeline-item">
-            <span class="time-pill">21:45 - 22:30</span>
-            <div class="event-title">搭乘 RER A 線返回 Châtelet - Les Halles 酒店休息</div>
-            <div class="transit-note">🚆 RER A 線車程約 45 分鐘</div>
-          </div>
-        </div>
-      </article>
 
-      <!-- 3/28 -->
-      <article id="day-0328" class="day-card">
-        <div class="day-header paris-theme">
-          <div>
-            <span class="day-date-badge">2027年3月28日 (日) · Day 4</span>
-            <h2 class="day-title">雙線分流：波波婚禮 VS 親友瑪黑掃貨</h2>
-          </div>
-          <span class="region-tag region-paris">🇫🇷 巴黎</span>
-        </div>
-        <div class="timeline">
-          <!-- 全員合體早鳥時段 -->
-          <div class="split-box shared">
-            <div class="split-header">🌅 【08:30 - 10:15 全員合體早鳥時段】</div>
-            <div class="timeline-item">
-              <span class="time-pill">08:30 - 09:15</span>
-              <div class="event-title">Châtelet 酒店旁咖啡店享用牛角包早餐</div>
-              <div class="transit-note">🚶 酒店樓下步行約 2 分鐘</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="tickets-grid">
+                <!-- 票券卡片由 JS 動態渲染 -->
             </div>
-            <div class="timeline-item">
-              <span class="time-pill">09:15 - 10:15</span>
-              <div class="event-title">巴士底露天市集 (Marché Bastille) 打卡試吃現煎蕎麥餅</div>
-              <div class="transit-note">🚇 搭地鐵 1 號線（3 站約 6 分鐘）直達 Bastille 站</div>
-              <div class="map-btn-group">
-                <a href="https://www.google.com/maps/search/?api=1&query=Marché+Bastille+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (巴士底市集)</a>
-              </div>
+        </section>
+
+        <!-- 2. 酒店住宿資訊卡片 -->
+        <section id="hotel-section" class="scroll-mt-20">
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">ACCOMMODATION OVERVIEW</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2 mt-0.5">
+                    <span>🏨</span> 酒店住宿資訊總覽
+                </h2>
             </div>
-          </div>
 
-          <!-- 波波婚禮專場 -->
-          <div class="split-box bobo">
-            <div class="split-header">👰‍♀️ 【10:15 分流 · 波波婚禮專場】</div>
-            <div class="timeline-item wedding-dot">
-              <span class="time-pill">10:15 - 10:30</span>
-              <div class="event-title">前往婚禮專車集合點：Pullman Paris Centre - Bercy</div>
-              <div class="transit-note">🚇 從 Bastille 站搭地鐵 14 號線（2 站約 4 分鐘）至 Bercy 站 ➔ 步行約 3 分鐘</div>
-              <p class="event-desc">集合地址：1 Rue de Libourne, 75012 Paris（請於 11:00 前準時報到）。</p>
-              <div class="map-btn-group">
-                <a href="https://www.google.com/maps/search/?api=1&query=Pullman+Paris+Centre+-+Bercy" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Pullman Bercy)</a>
-              </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 巴黎酒店 -->
+                <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="bg-gradient-to-r from-paris-navy to-paris-slate px-5 py-3.5 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg">🇫🇷</span>
+                                <span class="font-semibold text-sm tracking-wide">巴黎住宿（3晚）</span>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                                3/26（五）— 3/29（一）
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-slate-900 mb-1">Citadines Les Halles Paris</h3>
+                            <p class="text-xs text-amber-700 font-medium mb-3">巴黎市中心 1 區 ‧ 附設小廚房公寓式酒店</p>
+                            <div class="space-y-2 text-sm text-slate-600">
+                                <p class="flex items-start gap-2">
+                                    <i class="fa-solid fa-map-pin text-amber-600 mt-1 shrink-0"></i>
+                                    <span>4 Rue des Innocents, 75001 Paris, France</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <i class="fa-solid fa-train-subway text-slate-400 mt-1 shrink-0"></i>
+                                    <span>交通樞紐：Châtelet - Les Halles 站（RER A/B、地鐵 1/4/7/11/14 號線）升降機出站步行 2 分鐘</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Citadines+Les+Halles+Paris+4+Rue+des+Innocents+75001+Paris" target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-paris-navy hover:bg-slate-800 text-white text-sm font-medium transition shadow-sm">
+                            <i class="fa-solid fa-location-dot text-amber-400"></i>
+                            <span>一鍵開啟 Google Maps 導航</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 羅凡尼米酒店 -->
+                <div class="bg-white rounded-2xl border border-emerald-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="bg-gradient-to-r from-nordic-night to-nordic-ice px-5 py-3.5 text-white flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg">🇫🇮</span>
+                                <span class="font-semibold text-sm tracking-wide">羅凡尼米北極圈住宿（3晚）</span>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+                                3/30（二）— 4/2（五）
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-slate-900 mb-1">Santa Claus Holiday Village</h3>
+                            <p class="text-xs text-emerald-700 font-medium mb-3">聖誕老人村園區內 ‧ 獨立桑拿與廚房小木屋</p>
+                            <div class="space-y-2 text-sm text-slate-600">
+                                <p class="flex items-start gap-2">
+                                    <i class="fa-solid fa-map-pin text-emerald-600 mt-1 shrink-0"></i>
+                                    <span>Tähtikuja 2, 96930 Rovaniemi, Finland</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <i class="fa-solid fa-igloo text-slate-400 mt-1 shrink-0"></i>
+                                    <span>亮點：木屋自帶私人桑拿（Sauna）與烹飪廚具，出門即跨北極圈線與極光觀測點</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Santa+Claus+Holiday+Village+Tahtikuja+2+96930+Rovaniemi" target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-nordic-teal hover:bg-teal-700 text-white text-sm font-medium transition shadow-sm">
+                            <i class="fa-solid fa-location-dot text-emerald-200"></i>
+                            <span>一鍵開啟 Google Maps 導航</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="timeline-item wedding-dot">
-              <span class="time-pill">11:00</span>
-              <div class="event-title">乘搭 Shuttle Bus 前往城堡婚禮場地：Château Santeny</div>
-              <div class="transit-note">🚌 專車車程約 40-50 分鐘</div>
-              <div class="map-btn-group">
-                <a href="https://www.google.com/maps/search/?api=1&query=Château+Santeny" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Château Santeny)</a>
-              </div>
+        </section>
+
+        <!-- 3. 互動式每日行程時間軸 -->
+        <section id="timeline-section" class="scroll-mt-6">
+            <div class="mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">INTERACTIVE ITINERARY TIMELINE</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2 mt-0.5">
+                    <span>🗓️</span> 每日詳細行程與交通指南
+                </h2>
             </div>
-            <div class="timeline-item wedding-dot">
-              <span class="time-pill">12:00 - 深夜</span>
-              <div class="event-title">婚禮儀式、雞尾酒會、晚宴與派對</div>
-              <p class="event-desc"><strong>波波好夜先喺婚禮嗰度返酒店休息</strong>（返抵 Citadines Les Halles 后直接梳洗休息）。</p>
+
+            <!-- 置頂控制列：日期快速篩選 + 搜尋與類別篩選器 -->
+            <div class="sticky top-0 z-30 bg-slate-50/95 backdrop-blur-md py-3 border-b border-slate-200/80 -mx-4 px-4 sm:mx-0 sm:px-0 sm:rounded-2xl mb-6 space-y-3">
+                <!-- 日期膠囊橫向滾動列 -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-filter-bar">
+                    <button onclick="selectDayFilter('ALL')" data-day="ALL"
+                            class="day-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white shadow-sm transition cursor-pointer">
+                        全部 11 天
+                    </button>
+                    <!-- 每日按鈕由 JS 動態生成 -->
+                </div>
+
+                <!-- 搜尋框與類別過濾 -->
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+                    <div class="relative flex-1 max-w-md">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="search-input" placeholder="搜尋地點、餐廳、交通或活動（如：迪士尼、三文魚、RER）..."
+                               class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 transition">
+                        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                            <i class="fa-solid fa-circle-xmark text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="category-filter-bar">
+                        <button onclick="selectCategoryFilter('ALL')" data-cat="ALL" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition cursor-pointer">
+                            全部項目
+                        </button>
+                        <button onclick="selectCategoryFilter('transport')" data-cat="transport" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+                            🚆 交通航班
+                        </button>
+                        <button onclick="selectCategoryFilter('food')" data-cat="food" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+                            🍽️ 美食餐廳
+                        </button>
+                        <button onclick="selectCategoryFilter('spot')" data-cat="spot" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+                            📸 景點購物
+                        </button>
+                    </div>
+                </div>
             </div>
-          </div>
 
-          <!-- 同行親友專場 -->
-          <div class="split-box friends">
-            <div class="split-header">🛍️ 【10:15 分流 · 同行親友瑪黑區與聖母院漫遊】</div>
-            <div class="timeline-item">
-              <span class="time-pill">10:30 - 11:30</span>
-              <div class="event-title">繼續逛巴士底市集品嚐生蠔配白酒 ➔ 步行至孚日廣場</div>
-              <div class="transit-note">🚶 從市集步行約 8 分鐘至孚日廣場 (Place des Vosges)</div>
-              <div class="map-btn-group">
-                <a href="https://www.google.com/maps/search/?api=1&query=Place+des+Vosges+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (孚日廣場)</a>
-              </div>
+            <!-- 行程卡片容器 -->
+            <div id="itinerary-container" class="space-y-8">
+                <!-- 每日行程卡片由 JS 動態渲染 -->
             </div>
-            <div class="timeline-item">
-              <span class="time-pill">11:30 - 14:00</span>
-              <div class="event-title">瑪黑區潮流漫步：Merci 選物店、L'As du Fallafel 午餐、Kusmi Tea 買手信</div>
-              <div class="transit-note">🚶 瑪黑區內各店步行距離約 5-8 分鐘</div>
-              <p class="event-desc">順路在 Kusmi Tea 購買 5 入迷你鐵罐茶葉禮盒（同事手信首選）。</p>
-              <div class="map-btn-group">
-                <a href="https://www.google.com/maps/search/?api=1&query=Merci+111+Boulevard+Beaumarchais+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Merci)</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=L'As+du+Fallafel+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (L'As du Fallafel)</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Kusmi+Tea+Marais+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Kusmi Tea)</a>
-              </div>
+
+            <!-- 無搜尋結果提示 -->
+            <div id="empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
+                <div class="text-4xl mb-3">🧭</div>
+                <h3 class="text-base font-bold text-slate-800 mb-1">找不到符合的行程項目</h3>
+                <p class="text-xs text-slate-500 mb-4">請嘗試更換搜尋關鍵字或重設篩選條件</p>
+                <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">
+                    顯示全部行程
+                </button>
             </div>
-            <div class="timeline-item">
-              <span class="time-pill">14:30 - 16:30</span>
-              <div class="event-title">西岱島參觀修復開放的巴黎聖母院</div>
-              <div class="transit-note">🚶 從瑪黑區步行約 15 分鐘</div>
-              <div class="map-btn-group">
-                <a href="https://www.google.com/maps/search/?api=1&query=Cathédrale+Notre-Dame+de+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (巴黎聖母院)</a>
-              </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-16 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2 text-slate-300 font-medium">
+                <span>🇫🇷</span>
+                <span>2027 巴黎與芬蘭跨國度假完整行程總表（3/25 - 4/4）</span>
+                <span>🇫🇮</span>
             </div>
-            <div class="timeline-item">
-              <span class="time-pill">16:30 - 17:30</span>
-              <div class="event-title">聖路易島 Berthillon 雪糕 &amp; Aux Merveilleux de Fred 買紙盒可麗露</div>
-              <div class="transit-note">🚶 過橋步行約 5-7 分鐘（24 Rue du Pont Louis-Philippe 買新鮮可麗露帶回港）</div>
-              <div class="map-btn-group">
-                <a href="https://www.google.com/maps/search/?api=1&query=Berthillon+Glacier+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Berthillon 雪糕)</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Aux+Merveilleux+de+Fred+24+Rue+du+Pont+Louis-Philippe+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Aux Merveilleux de Fred)</a>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <span class="time-pill">18:00 - 19:30</span>
-              <div class="event-title">Monoprix Les Halles 超市掃貨伴手禮</div>
-              <div class="transit-note">🚶 沿塞納河步行約 15 分鐘返回 Châtelet 酒店旁超市</div>
-              <div class="map-btn-group">
-                <a href="https://www.google.com/maps/search/?api=1&query=Monoprix+Les+Halles+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Monoprix 超市)</a>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <span class="time-pill">20:00 之後</span>
-              <div class="event-title">同行親友自行於 Châtelet 附近輕鬆晚餐</div>
-              <p class="event-desc">波波婚禮好夜先返酒店，當晚不設合體晚餐，親友可自由用餐或回公寓房間休息收拾行李。</p>
-            </div>
-          </div>
+            <p class="text-slate-500 text-center sm:text-right">
+                祝旅途愉快、順利追到極光與享受北極圈難忘慶生夜！✨
+            </p>
         </div>
-      </article>
+    </footer>
 
-      <!-- 3/29 -->
-      <article id="day-0329" class="day-card">
-        <div class="day-header finland-theme">
-          <div>
-            <span class="day-date-badge">2027年3月29日 (一) · Day 5</span>
-            <h2 class="day-title">飛往赫爾辛基 &amp; 搭乘北極圈夜臥列車</h2>
-          </div>
-          <span class="region-tag region-finland">🇫🇮 芬蘭</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">07:30 - 08:30</span>
-            <div class="event-title">酒店退房前往戴高樂機場 CDG 2B 航廈</div>
-            <div class="transit-note">🚆 Châtelet - Les Halles 站搭 RER B 線直達 CDG 2B，車程約 35-40 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Paris+Charles+de+Gaulle+Airport+Terminal+2B" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (CDG 2B)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">10:45 - 14:20</span>
-            <div class="event-title">搭乘 AY1572 飛往赫爾辛基</div>
-            <div class="transit-note">✈️ 飛行時間 3 小時 05 分鐘（芬蘭時區 +1 小時）</div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">15:00 - 15:40</span>
-            <div class="event-title">前往赫爾辛基中央火車站寄存大型行李</div>
-            <div class="transit-note">🚆 機場搭乘 I / P 線火車直達 Helsinki Central Station，車程約 30 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Helsinki+Central+Railway+Station" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (赫爾辛基中央車站)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">16:00 - 21:30</span>
-            <div class="event-title">赫爾辛基市區半日遊：白教堂、集市廣場三文魚湯、Esplanadi 公園</div>
-            <div class="transit-note">🚶 從火車站步行約 8-12 分鐘即可串連各景點及 Marimekko / Moomin 旗艦店</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Helsinki+Cathedral" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (赫爾辛基大教堂)</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=Market+Square+Helsinki" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (集市廣場)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">22:15</span>
-            <div class="event-title">返回中央火車站取回行李並登車</div>
-            <div class="transit-note">🚶 步行約 10 分鐘返回月台</div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">23:04 - 10:58+1</span>
-            <div class="event-title">搭乘 VR 北極圈雙層夜臥列車 PYO 273 前往羅凡尼米</div>
-            <div class="transit-note">🛌 臥鋪車程約 11 小時 54 分鐘（睡一覺直達北極圈）</div>
-          </div>
-        </div>
-      </article>
+    <!-- 返回頂部浮動按鈕 -->
+    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            class="fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 border border-white/15">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
 
-      <!-- 3/30 -->
-      <article id="day-0330" class="day-card">
-        <div class="day-header finland-theme">
-          <div>
-            <span class="day-date-badge">2027年3月30日 (二) · Day 6</span>
-            <h2 class="day-title">抵達北極圈 · 聖誕老人村與極光木屋</h2>
-          </div>
-          <span class="region-tag region-finland">🇫🇮 羅凡尼米</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">10:58</span>
-            <div class="event-title">抵達羅凡尼米火車站 (Rovaniemi Railway Station)</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Rovaniemi+Railway+Station" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (羅凡尼米火車站)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">11:15 - 11:45</span>
-            <div class="event-title">前往度假村辦理入住：Santa Claus Holiday Village</div>
-            <div class="transit-note">🚌 搭乘 Santa's Express 巴士或的士前往聖誕老人村，車程約 15-20 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Santa+Claus+Holiday+Village+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (聖誕老人村度假村)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">12:30 - 14:30</span>
-            <div class="event-title">園區內午餐、與聖誕老人合照、跨越北極圈線 &amp; 寄明信片</div>
-            <div class="transit-note">🚶 度假村園區內步行約 2-5 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Santa+Claus+Office+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (聖誕老人辦公室)</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=Santa+Claus'+Main+Post+Office+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (聖誕老人主郵局)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">16:00 - 18:30</span>
-            <div class="event-title">木屋休息，體驗道地芬蘭私人木屋桑拿 (Sauna)</div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">19:00 - 21:00</span>
-            <div class="event-title">度假村晚餐或超市採買自煮 ➔ 21:30 後於木屋外空地守候極光</div>
-          </div>
-        </div>
-      </article>
+    <script>
+        // ==========================================
+        // 1. 跨國航班與夜臥列車資料
+        // ==========================================
+        const ticketsData = [
+            {
+                type: 'flight',
+                theme: 'paris',
+                carrier: '芬蘭航空 Finnair',
+                code: 'AY100',
+                date: '3月25日（四）— 3月26日（五）',
+                fromCode: 'HKG',
+                fromName: '香港國際機場 T1',
+                fromMap: 'Hong Kong International Airport Terminal 1',
+                depTime: '21:45',
+                toCode: 'HEL',
+                toName: '赫爾辛基萬塔機場',
+                toMap: 'Helsinki Airport',
+                arrTime: '05:45 +1',
+                tip: '18:45 - 19:15 抵達 HKG T1 辦理 Check-in 及安檢，直飛赫爾辛基。'
+            },
+            {
+                type: 'flight',
+                theme: 'paris',
+                carrier: '芬蘭航空 Finnair',
+                code: 'AY1571',
+                date: '3月26日（五）',
+                fromCode: 'HEL',
+                fromName: '赫爾辛基萬塔機場',
+                fromMap: 'Helsinki Airport',
+                depTime: '07:40',
+                toCode: 'CDG',
+                toName: '巴黎戴高樂機場 2B',
+                toMap: 'Paris Charles de Gaulle Airport Terminal 2B',
+                arrTime: '09:50',
+                tip: '於 HEL 辦理申根入境及轉機；抵達 CDG 後購 RER B 單程票（€11.80/人）。'
+            },
+            {
+                type: 'flight',
+                theme: 'nordic',
+                carrier: '芬蘭航空 Finnair',
+                code: 'AY1572',
+                date: '3月29日（一）',
+                fromCode: 'CDG',
+                fromName: '巴黎戴高樂機場 2B',
+                fromMap: 'Paris Charles de Gaulle Airport Terminal 2B',
+                depTime: '10:45',
+                toCode: 'HEL',
+                toName: '赫爾辛基萬塔機場',
+                toMap: 'Helsinki Airport',
+                arrTime: '14:20',
+                tip: '07:15 搭 RER B 直達 CDG；抵達 HEL 後搭 P/I 線火車至中央火車站寄行李。'
+            },
+            {
+                type: 'train',
+                theme: 'nordic',
+                carrier: 'VR 芬蘭國鐵夜臥列車',
+                code: 'PYO 273',
+                date: '3月29日（一）— 3月30日（二）',
+                fromCode: 'HEL',
+                fromName: '赫爾辛基中央火車站',
+                fromMap: 'Helsinki Central Station',
+                depTime: '23:04',
+                toCode: 'ROV',
+                toName: '羅凡尼米火車站',
+                toMap: 'Rovaniemi Railway Station',
+                arrTime: '10:58 +1',
+                tip: '22:00 前於車站對面 S-market Sokos 採購飲用水、即食麵及木屋食材。'
+            },
+            {
+                type: 'train',
+                theme: 'nordic',
+                carrier: 'VR 芬蘭國鐵夜臥列車',
+                code: 'PYO 274',
+                date: '4月2日（五）— 4月3日（六）',
+                fromCode: 'ROV',
+                fromName: '羅凡尼米火車站',
+                fromMap: 'Rovaniemi Railway Station',
+                depTime: '21:00',
+                toCode: 'HEL',
+                toName: '赫爾辛基中央火車站',
+                toMap: 'Helsinki Central Station',
+                arrTime: '09:15 +1',
+                tip: '19:30 至市中心 K-Market Toriportti 取回寄存行李後前往車站登車。'
+            },
+            {
+                type: 'flight',
+                theme: 'nordic',
+                carrier: '芬蘭航空 Finnair',
+                code: 'AY099',
+                date: '4月4日（日）',
+                fromCode: 'HEL',
+                fromName: '赫爾辛基萬塔機場',
+                fromMap: 'Helsinki Airport',
+                depTime: '00:35',
+                toCode: 'HKG',
+                toName: '香港國際機場 T1',
+                toMap: 'Hong Kong International Airport Terminal 1',
+                arrTime: '17:40',
+                tip: '4/3 19:30 搭 P/I 線前往機場，20:30 後辦理退稅及免稅店最後衝刺。'
+            }
+        ];
 
-      <!-- 3/31 -->
-      <article id="day-0331" class="day-card">
-        <div class="day-header finland-theme">
-          <div>
-            <span class="day-date-badge">2027年3月31日 (三) · Day 7</span>
-            <h2 class="day-title">Kemi 破冰船冰海漂浮 · 🎂 生日之夜</h2>
-          </div>
-          <span class="region-tag region-finland">🇫🇮 Kemi / 羅凡尼米</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">07:00 - 09:30</span>
-            <div class="event-title">專車接送前往凱米 (Kemi) 破冰船港口</div>
-            <div class="transit-note">🚐 專車接駁車程約 1.5 - 2 小時</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Sampo+Icebreaker+Kemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Kemi 破冰船港口)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">10:00 - 14:00</span>
-            <div class="event-title">搭乘破冰船 (Sampo / Polar Explorer) 破冰航行 &amp; 冰海漂浮</div>
-            <p class="event-desc">親眼見證巨輪碾碎波羅的海厚冰層，穿上特製防寒「龍蝦裝」跳入冰海漂浮並獲頒證書。</p>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">14:30 - 18:45</span>
-            <div class="event-title">船上/港口午餐、參觀 Kemi 冰雪城堡區 &amp; 專車返程</div>
-            <div class="transit-note">🚐 專車返回羅凡尼米度假村，預計 18:30 - 18:45 抵達</div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">20:00</span>
-            <div class="event-title">🎂 生日慶祝晚餐：【待定】</div>
-            <p class="event-desc">視乎破冰船回程後的體力與心情，從以下三間精選餐廳擇一慶生：</p>
-            <div class="dinner-options">
-              <div class="option-card">
-                <div class="option-title">備選 A：Restaurant Gaissa（極光玻璃屋精緻 Fine Dining）</div>
-                <div class="option-desc">步行約 7 分鐘｜環境浪漫有格調，主打北歐拉普蘭現代精緻料理。</div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Restaurant+Gaissa+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Restaurant Gaissa)</a>
-              </div>
-              <div class="option-card">
-                <div class="option-title">備選 B：Nili Restaurant（羅凡尼米市中心人氣木屋餐廳）</div>
-                <div class="option-desc">乘的士約 12 分鐘｜市中心評分最高原生態木屋裝潢，提供道地拉普蘭野味與雲莓甜品。</div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Nili+Restaurant+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Nili Restaurant)</a>
-              </div>
-              <div class="option-card">
-                <div class="option-title">備選 C：Three Elves Restaurant（就在度假村園區內 · 零折騰）</div>
-                <div class="option-desc">步行 1 分鐘｜就在住宿園區內最省力！必點拉普蘭風味拼盤、奶油三文魚湯、馴鹿肉漢堡。</div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Three+Elves+Restaurant+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Three Elves Restaurant)</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
+        // ==========================================
+        // 2. 完整 11 日行程結構化資料
+        // ==========================================
+        const itineraryData = [
+            {
+                id: 'day-0325',
+                dateShort: '3/25 (四)',
+                dateFull: '3月25日（星期四）',
+                region: 'hongkong',
+                cityBadge: '🇭🇰 香港啟程',
+                title: '香港啟程 ➔ 飛往北歐赫爾辛基',
+                summary: '晚間於香港國際機場集合，搭乘芬蘭航空直飛赫爾辛基。',
+                events: [
+                    {
+                        time: '18:45 - 19:15',
+                        icon: '🛫',
+                        category: 'transport',
+                        title: '抵達機場辦理登機與安檢',
+                        transportBadge: '機場報到',
+                        description: '前往香港國際機場一號客運大樓辦理 Check-in 託運行李及出境安檢。',
+                        locations: [
+                            { name: '香港國際機場 HKG T1', query: 'Hong Kong International Airport Terminal 1' }
+                        ]
+                    },
+                    {
+                        time: '21:45',
+                        icon: '✈️',
+                        category: 'transport',
+                        title: '【航班 AY100】直飛赫爾辛基',
+                        transportBadge: 'Finnair AY100 ‧ 跨夜航班',
+                        description: '搭乘芬蘭航空 AY100 航班由香港直飛赫爾辛基（預計翌日 05:45 抵達），機上好好休息調整時差。',
+                        locations: [
+                            { name: '香港國際機場 HKG', query: 'Hong Kong International Airport' },
+                            { name: '赫爾辛基萬塔機場 HEL', query: 'Helsinki Airport' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'day-0326',
+                dateShort: '3/26 (五)',
+                dateFull: '3月26日（星期五）',
+                region: 'paris',
+                cityBadge: '🇫🇷 巴黎 Day 1',
+                title: '轉機抵達巴黎、黃金地標漫步、夏樂宮鐵塔 & 遊船',
+                summary: '申根入境轉機抵巴黎，漫步塞納河四大黃金地標、夏樂宮賞鐵塔與享用牛排晚餐。',
+                events: [
+                    {
+                        time: '05:45',
+                        icon: '🛬',
+                        category: 'transport',
+                        title: '抵達赫爾辛基辦理申根入境',
+                        transportBadge: 'HEL 轉機手續',
+                        description: '準時抵達赫爾辛基萬塔機場，跟隨轉機指示辦理申根區入境海關及安檢手續。',
+                        locations: [
+                            { name: '赫爾辛基萬塔機場 HEL', query: 'Helsinki Airport' }
+                        ]
+                    },
+                    {
+                        time: '07:40 - 09:50',
+                        icon: '✈️',
+                        category: 'transport',
+                        title: '【航班 AY1571】飛往巴黎戴高樂機場',
+                        transportBadge: 'Finnair AY1571',
+                        description: '搭乘芬蘭航空 AY1571 前往巴黎戴高樂機場（CDG Terminal 2B）。',
+                        locations: [
+                            { name: '巴黎戴高樂機場 CDG T2B', query: 'Paris Charles de Gaulle Airport Terminal 2B' }
+                        ]
+                    },
+                    {
+                        time: '09:50 - 12:00',
+                        icon: '🚆',
+                        category: 'transport',
+                        title: '購買 RER B 單程票直達巴黎市中心',
+                        transportBadge: 'RER B 郊區快鐵 ‧ €11.80/人',
+                        transportDetail: '於 CDG 機場車站售票機購買 RER B 單程票（€11.80/人），無需轉車直達 Châtelet - Les Halles 站。',
+                        description: '領取行李後依循 RER B 標誌前往車站，搭乘快鐵直達市中心交通樞紐。',
+                        locations: [
+                            { name: 'CDG 機場 RER B 車站', query: 'Aéroport Charles de Gaulle 2 TGV' },
+                            { name: 'Châtelet - Les Halles 站', query: 'Gare de Châtelet - Les Halles Paris' }
+                        ]
+                    },
+                    {
+                        time: '12:00 - 12:30',
+                        icon: '🧳',
+                        category: 'transport',
+                        title: '酒店寄存行李',
+                        transportBadge: '升降機出站步行 2 分鐘',
+                        description: '從 Châtelet - Les Halles 站搭乘升降機出站，步行約 2 分鐘抵達酒店先寄存大件行李，輕裝出發！',
+                        locations: [
+                            { name: 'Citadines Les Halles Paris', query: 'Citadines Les Halles Paris 4 Rue des Innocents 75001 Paris' }
+                        ]
+                    },
+                    {
+                        time: '12:30 - 13:30',
+                        icon: '🍽️',
+                        category: 'food',
+                        title: '享用道地現做法式可麗餅午餐',
+                        transportBadge: '步行前往',
+                        description: '步行至評價極高的 Crêperie Saint-Honoré，品嚐經典法式鹹薄餅（Galette）與甜可麗餅。',
+                        locations: [
+                            { name: 'Crêperie Saint-Honoré', query: 'Crêperie Saint-Honoré Paris' }
+                        ]
+                    },
+                    {
+                        time: '13:30 - 16:15',
+                        icon: '🚶‍♂️',
+                        category: 'spot',
+                        title: '巴黎四大黃金地標經典漫步',
+                        transportBadge: '徒步路線串聯',
+                        description: '依序漫步打卡巴黎最經典的中軸線地標：新橋 ➔ 羅浮宮玻璃金字塔 ➔ 小凱旋門與杜樂麗花園 ➔ 皇家宮殿黑白柱（Les Deux Plateaux）。',
+                        locations: [
+                            { name: '新橋 Pont Neuf', query: 'Pont Neuf Paris' },
+                            { name: '羅浮宮金字塔', query: 'Louvre Pyramid Paris' },
+                            { name: '小凱旋門', query: 'Arc de Triomphe du Carrousel Paris' },
+                            { name: '杜樂麗花園', query: 'Tuileries Garden Paris' },
+                            { name: '皇家宮殿黑白柱', query: 'Les Deux Plateaux Palais Royal Paris' }
+                        ]
+                    },
+                    {
+                        time: '16:30 - 18:00',
+                        icon: '🚇',
+                        category: 'spot',
+                        title: '夏樂宮俯瞰艾菲爾鐵塔 & 塞納河遊船',
+                        transportBadge: '巴黎地鐵 Metro',
+                        transportDetail: '搭乘地鐵前往 Trocadéro 站出站即見夏樂宮全景平台，賞完鐵塔後步行下坡至塞納河碼頭登船。',
+                        description: '在最佳機位夏樂宮平台與艾菲爾鐵塔合影，隨後搭乘塞納河觀光遊船欣賞兩岸世界遺產建築。',
+                        locations: [
+                            { name: '夏樂宮 Trocadéro', query: 'Place du Trocadéro Paris' },
+                            { name: '艾菲爾鐵塔', query: 'Eiffel Tower Paris' },
+                            { name: 'Bateaux Parisiens 塞納河遊船碼頭', query: 'Bateaux Parisiens Port de la Bourdonnais Paris' }
+                        ]
+                    },
+                    {
+                        time: '19:30 - 21:00',
+                        icon: '🍽️',
+                        category: 'food',
+                        title: '法式牛排配薯條晚餐（建議提前 Book 位）',
+                        transportBadge: '晚餐預約推薦',
+                        description: '前往人氣餐館 Le Relais du Vin 享用經典法式牛排配香脆薯條（Steak Frites）與紅酒。',
+                        locations: [
+                            { name: 'Le Relais du Vin', query: 'Le Relais du Vin Paris' }
+                        ]
+                    },
+                    {
+                        time: '21:00 - 21:30',
+                        icon: '🛒',
+                        category: 'spot',
+                        title: 'Monoprix 超市採購補給',
+                        transportBadge: '酒店旁步行可達',
+                        description: '前往酒店附近的 Monoprix 超市採購礦泉水、早餐食材、水果及法國零食，21:30 後回酒店辦理正式入住休息。',
+                        locations: [
+                            { name: 'Monoprix Les Halles', query: 'Monoprix 21 Avenue de l Opéra Paris' },
+                            { name: 'Citadines Les Halles Paris', query: 'Citadines Les Halles Paris' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'day-0327',
+                dateShort: '3/27 (六)',
+                dateFull: '3月27日（星期六）',
+                region: 'paris',
+                cityBadge: '🇫🇷 巴黎 Day 2',
+                title: '巴黎迪士尼雙園精華、限定巡遊、煙花秀 & 酒店宵夜',
+                summary: '搭乘 RER A 直達巴黎迪士尼雙園，暢玩熱門設施、客製玻璃魔杖與夜間城堡煙花。',
+                events: [
+                    {
+                        time: '08:15 - 08:30',
+                        icon: '🎫',
+                        category: 'transport',
+                        title: '預買 RER A 來回紙本專用票',
+                        transportBadge: 'RER A 來回票 ‧ €10.00/人',
+                        transportDetail: '步行至 Châtelet - Les Halles 站售票機，預先買好往返 Marne-la-Vallée - Chessy 站的來回紙本車票（€10.00/人），避免晚上散場排隊。',
+                        description: '提早購好來回車票確保晚上看完煙花能快速進站返程。',
+                        locations: [
+                            { name: 'Châtelet - Les Halles 站', query: 'Gare de Châtelet - Les Halles Paris' }
+                        ]
+                    },
+                    {
+                        time: '08:30 - 09:15',
+                        icon: '🚆',
+                        category: 'transport',
+                        title: '搭乘 RER A 線直達迪士尼終點站',
+                        transportBadge: 'RER A 往 Marne-la-Vallée 方向',
+                        transportDetail: '注意月台螢幕顯示終點站為 Marne-la-Vallée - Chessy（米奇頭像標誌），車程約 40-45 分鐘。',
+                        description: '準時抵達巴黎迪士尼樂園大門口準備開園衝刺！',
+                        locations: [
+                            { name: '巴黎迪士尼車站 Marne-la-Vallée', query: 'Gare de Marne-la-Vallée Chessy' },
+                            { name: '巴黎迪士尼樂園 Disneyland Paris', query: 'Disneyland Paris' }
+                        ]
+                    },
+                    {
+                        time: '09:30 - 13:00',
+                        icon: '🎬',
+                        category: 'spot',
+                        title: '華特迪士尼影城園區重點設施',
+                        transportBadge: 'Walt Disney Studios Park',
+                        description: '開園首站直奔排隊王牌「Crush\'s Coaster 龜龜過山車」，接著玩「Tower of Terror 驚魂古塔」與巴黎限定「Ratatouille 4D 料理鼠王」。',
+                        locations: [
+                            { name: 'Walt Disney Studios Park', query: 'Walt Disney Studios Park Disneyland Paris' },
+                            { name: 'Crush\'s Coaster', query: 'Crushs Coaster Disneyland Paris' },
+                            { name: 'Ratatouille: The Adventure', query: 'Ratatouille The Adventure Disneyland Paris' }
+                        ]
+                    },
+                    {
+                        time: '13:00 - 14:00',
+                        icon: '🍔',
+                        category: 'food',
+                        title: '牛仔燒烤主題餐廳午餐',
+                        transportBadge: '成人套餐約 €15-€17.5/人',
+                        description: '前往主園區西部邊域區的 Cowboy Cookout Barbecue 享用美式煙燻豬肋排或烤半雞套餐。',
+                        locations: [
+                            { name: 'Cowboy Cookout Barbecue', query: 'Cowboy Cookout Barbecue Disneyland Paris' }
+                        ]
+                    },
+                    {
+                        time: '14:00 - 17:00',
+                        icon: '🏰',
+                        category: 'spot',
+                        title: '主園區經典景點、客製玻璃魔杖 & 購物',
+                        transportBadge: 'Disneyland Park',
+                        description: '前往睡美人城堡內的 Merlin l\'Enchanteur 訂製專屬刻字玻璃魔杖、體驗經典 Autopia 復古賽車，並於 Disney Village 的 World of Disney 旗艦店選購紀念品。',
+                        locations: [
+                            { name: '睡美人城堡 / Merlin l\'Enchanteur', query: 'Sleeping Beauty Castle Disneyland Paris' },
+                            { name: 'Autopia 復古賽車', query: 'Autopia Disneyland Paris' },
+                            { name: 'World of Disney 旗艦店', query: 'World of Disney Disneyland Paris' }
+                        ]
+                    },
+                    {
+                        time: '17:30 - 18:30',
+                        icon: '🎈',
+                        category: 'spot',
+                        title: '觀賞迪士尼日間盛大巡遊',
+                        transportBadge: 'Disney Stars on Parade',
+                        description: '提早於美國小鎮大街或中央廣場卡位，欣賞色彩繽紛的 Disney Stars on Parade 花車與噴火龍表演。',
+                        locations: [
+                            { name: 'Main Street U.S.A. 美國小鎮大街', query: 'Main Street USA Disneyland Paris' }
+                        ]
+                    },
+                    {
+                        time: '20:30 - 22:30',
+                        icon: '🎆',
+                        category: 'spot',
+                        title: '夜間無人機光影秀 & 城堡煙花秀',
+                        transportBadge: 'Disney Electrical Sky Parade & Illuminations',
+                        description: '欣賞震撼的無人機空中燈光秀與壓軸城堡煙花音樂匯演，為迪士尼之旅畫下完美句點。',
+                        locations: [
+                            { name: 'Central Plaza 中央廣場煙花觀賞區', query: 'Central Plaza Disneyland Paris' }
+                        ]
+                    },
+                    {
+                        time: '22:30 - 23:30+',
+                        icon: '🍗',
+                        category: 'transport',
+                        title: '搭乘 RER A 返回 Châtelet & 酒店宵夜',
+                        transportBadge: '使用預購回程票 ‧ 23:30 後自煮宵夜',
+                        description: '22:30 - 23:25 搭乘 RER A 返回 Châtelet 站，23:30 後回到 Citadines 公寓小廚房輕鬆煮食享用熱騰騰宵夜！',
+                        locations: [
+                            { name: 'Citadines Les Halles Paris', query: 'Citadines Les Halles Paris' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'day-0328',
+                dateShort: '3/28 (日)',
+                dateFull: '3月28日（星期日）',
+                region: 'paris',
+                cityBadge: '🇫🇷 巴黎 Day 3 ‧ 雙線分流',
+                title: '巴士底市集早點 ➔ 雙線分流（波波城堡婚禮 vs 瑪黑區掃貨）',
+                summary: '早上同逛巴士底露天市集，10:15 正式分流：路線 A 前往城堡婚禮，路線 B 深度漫遊瑪黑區與聖母院。',
+                isSplitDay: true,
+                sharedEvents: [
+                    {
+                        time: '09:15 - 09:30',
+                        icon: '🚇',
+                        category: 'transport',
+                        title: '兩人一同搭地鐵前往巴士底',
+                        transportBadge: '地鐵 1 號線（3 站直達）',
+                        transportDetail: '從 Châtelet 站搭乘地鐵 1 號線（往 Château de Vincennes 方向），僅需 3 站即達 Bastille 站。',
+                        description: '週日早晨輕鬆出發前往巴黎最具活力的週末露天市集。',
+                        locations: [
+                            { name: 'Bastille 巴士底地鐵站', query: 'Bastille Metro Station Paris' }
+                        ]
+                    },
+                    {
+                        time: '09:30 - 10:15',
+                        icon: '🥐',
+                        category: 'food',
+                        title: '巴士底市集漫遊與早點',
+                        transportBadge: 'Marché Bastille ‧ 10:15 正式分流',
+                        description: '一起逛巴士底市集（Marché Bastille），品嚐現烤法式可頌、可麗餅或新鮮生蠔，10:15 兩人依各自行程正式分流！',
+                        locations: [
+                            { name: '巴士底市集 Marché Bastille', query: 'Marché Bastille Boulevard Richard-Lenoir Paris' }
+                        ]
+                    }
+                ],
+                splitRoutes: {
+                    routeA: {
+                        label: '💍 分流路線 A：波波城堡婚禮專場',
+                        subtitle: '專車前往 Château Santeny 參加浪漫城堡婚禮',
+                        badgeColor: 'rose',
+                        events: [
+                            {
+                                time: '10:15 - 10:30',
+                                icon: '🚇',
+                                category: 'transport',
+                                title: '前往婚禮專車集合點：Pullman Paris Centre - Bercy',
+                                transportBadge: '地鐵 14 號線（2 站約 4 分鐘）+ 步行 3 分鐘',
+                                transportDetail: '從 Bastille 站轉乘地鐵 14 號線（2 站約 4 分鐘）至 Bercy 站，出站步行約 3 分鐘抵達集合點（1 Rue de Libourne, 75012 Paris）。請務必於 11:00 前準時報到！',
+                                description: '準時抵達 Bercy 集合點與婚禮賓客會合。',
+                                locations: [
+                                    { name: 'Bercy 地鐵站', query: 'Bercy Metro Station Paris' },
+                                    { name: 'Pullman Paris Centre - Bercy（集合點）', query: 'Pullman Paris Centre - Bercy 1 Rue de Libourne 75012 Paris' }
+                                ]
+                            },
+                            {
+                                time: '11:00',
+                                icon: '🚌',
+                                category: 'transport',
+                                title: '乘搭 Shuttle Bus 前往城堡婚禮場地',
+                                transportBadge: '婚禮專車 ‧ 車程約 40-50 分鐘',
+                                description: '搭乘大會安排的接駁專車前往位於巴黎近郊的浪漫古堡 Château Santeny。',
+                                locations: [
+                                    { name: 'Château Santeny 婚禮城堡', query: 'Château de Santeny France' }
+                                ]
+                            },
+                            {
+                                time: '12:00 - 深夜',
+                                icon: '🥂',
+                                category: 'spot',
+                                title: '城堡婚禮儀式、雞尾酒會、晚宴與派對',
+                                transportBadge: '深夜專車返回市區',
+                                description: '沉浸於夢幻法式城堡婚禮儀式、草地雞尾酒會、正式晚宴與狂歡派對！深夜乘搭回程專車返抵 Citadines Les Halles 後直接梳洗休息。',
+                                locations: [
+                                    { name: 'Château Santeny', query: 'Château de Santeny France' },
+                                    { name: 'Citadines Les Halles Paris', query: 'Citadines Les Halles Paris' }
+                                ]
+                            }
+                        ]
+                    },
+                    routeB: {
+                        label: '🛍️ 分流路線 B：瑪黑區潮流 & 伴手禮大掃貨',
+                        subtitle: '深度漫遊瑪黑區選物店、Kusmi Tea、聖母院與生蠔雪糕',
+                        badgeColor: 'amber',
+                        events: [
+                            {
+                                time: '10:15 - 11:30',
+                                icon: '🥐',
+                                category: 'spot',
+                                title: '繼續深度逛巴士底市集',
+                                transportBadge: '慢活市集探索',
+                                description: '悠閒探索巴士底市集的起司、香腸、手工果醬與法式雜貨攤位。',
+                                locations: [
+                                    { name: '巴士底市集 Marché Bastille', query: 'Marché Bastille Paris' }
+                                ]
+                            },
+                            {
+                                time: '11:30 - 14:00',
+                                icon: '🛍️',
+                                category: 'spot',
+                                title: '瑪黑區潮流選物 & Kusmi Tea 專門店掃貨',
+                                transportBadge: '步行漫遊瑪黑區',
+                                description: '步行至對稱優雅的「孚日廣場」，逛文青必訪「Merci 選物店」與法式設計「Bring France Home」（午餐於瑪黑區彈性自選），並順路至薔薇街「Kusmi Tea 專門店」挑選經典俄式茶葉手信。',
+                                locations: [
+                                    { name: '孚日廣場 Place des Vosges', query: 'Place des Vosges Paris' },
+                                    { name: 'Merci 選物店', query: 'Merci 111 Boulevard Beaumarchais Paris' },
+                                    { name: 'Bring France Home', query: 'Bring France Home 3 Rue de Birague Paris' },
+                                    { name: 'Kusmi Tea 薔薇街專門店', query: 'Kusmi Tea 33 Rue des Rosiers Paris' }
+                                ]
+                            },
+                            {
+                                time: '14:30 - 16:30',
+                                icon: '⛪',
+                                category: 'spot',
+                                title: '沿塞納河散步至西岱島欣賞巴黎聖母院',
+                                transportBadge: '河畔徒步',
+                                description: '沿著塞納河畔悠閒散步前往巴黎發源地西岱島（Île de la Cité），近距離欣賞修復重現光彩的巴黎聖母院外觀。',
+                                locations: [
+                                    { name: '巴黎聖母院 Cathédrale Notre-Dame', query: 'Cathédrale Notre-Dame de Paris' }
+                                ]
+                            },
+                            {
+                                time: '16:30 - 18:00',
+                                icon: '🦪',
+                                category: 'food',
+                                title: '聖路易島現開生蠔 & 殿堂級手工雪糕',
+                                transportBadge: '聖路易島美食雙重奏',
+                                description: '跨過小橋來到聖路易島（Île Saint-Louis），先於 Poget & De Witte 品嚐鮮甜現開生蠔，再到百年老店 Maison Berthillon 享用招牌手工雪糕！',
+                                locations: [
+                                    { name: 'Poget & De Witte 生蠔吧', query: 'Poget & De Witte 66 Rue Saint-Louis en l Île Paris' },
+                                    { name: 'Maison Berthillon 手工雪糕', query: 'Maison Berthillon 29-31 Rue Saint-Louis en l Île Paris' }
+                                ]
+                            },
+                            {
+                                time: '18:30 - 20:00+',
+                                icon: '🛒',
+                                category: 'food',
+                                title: 'Monoprix 採購辦公室手信 & 傳統法式晚餐',
+                                transportBadge: '返回 Châtelet 區域',
+                                description: '18:30 返抵 Châtelet，於 Monoprix Les Halles 大掃辦公室手信（餅乾、朱古力、護手霜）；20:00 後於周邊百年名店如 Au Pied de Cochon 享用晚餐，隨後回房整理行李。',
+                                locations: [
+                                    { name: 'Monoprix Les Halles', query: 'Monoprix Les Halles Paris' },
+                                    { name: 'Au Pied de Cochon 傳統餐廳', query: 'Au Pied de Cochon 6 Rue Coquillière Paris' }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                id: 'day-0329',
+                dateShort: '3/29 (一)',
+                dateFull: '3月29日（星期一）',
+                region: 'nordic',
+                cityBadge: '🇫🇮 芬蘭 Day 1 ‧ 赫爾辛基 & 夜車',
+                title: '巴黎飛往赫爾辛基、北歐市區快閃 ➔ 乘搭 VR 夜臥列車',
+                summary: '早機從巴黎飛抵赫爾辛基，下午快閃三大地標建築，深夜搭乘極地夜臥列車北上羅凡尼米！',
+                events: [
+                    {
+                        time: '06:45 - 08:15',
+                        icon: '🚆',
+                        category: 'transport',
+                        title: '巴黎退房 ➔ RER B 直達戴高樂機場',
+                        transportBadge: 'RER B 郊區快鐵',
+                        transportDetail: '06:45 - 07:15 辦理 Citadines 退房，07:15 步行至 Châtelet 站搭乘 RER B 直達 CDG T2B，08:15 前完成機場 Check-in 及安檢。',
+                        description: '預留充足時間前往機場辦理登機手續。',
+                        locations: [
+                            { name: 'Châtelet - Les Halles 站', query: 'Gare de Châtelet - Les Halles Paris' },
+                            { name: '巴黎戴高樂機場 CDG T2B', query: 'Paris Charles de Gaulle Airport Terminal 2B' }
+                        ]
+                    },
+                    {
+                        time: '10:45 - 14:20',
+                        icon: '✈️',
+                        category: 'transport',
+                        title: '【航班 AY1572】飛往赫爾辛基',
+                        transportBadge: 'Finnair AY1572',
+                        description: '搭乘芬蘭航空 AY1572 從巴黎飛往芬蘭首都赫爾辛基（當地時間 14:20 抵達）。',
+                        locations: [
+                            { name: '赫爾辛基萬塔機場 HEL', query: 'Helsinki Airport' }
+                        ]
+                    },
+                    {
+                        time: '14:20 - 15:30',
+                        icon: '🚆',
+                        category: 'transport',
+                        title: '搭乘 P / I 區間火車前往中央火車站寄存行李',
+                        transportBadge: 'HSL 區間火車 P / I 線（ABC區票）',
+                        transportDetail: '於機場火車站購買 HSL ABC 區車票，搭乘環狀線 P 線或 I 線火車（車程約 30 分鐘）直達赫爾辛基中央火車站，使用車站地下層自動置物櫃寄存大件行李。',
+                        description: '卸下大件行李，輕鬆展開赫爾辛基半日建築漫步。',
+                        locations: [
+                            { name: '赫爾辛基中央火車站', query: 'Helsinki Central Station' }
+                        ]
+                    },
+                    {
+                        time: '15:30 - 19:30',
+                        icon: '🏛️',
+                        category: 'spot',
+                        title: '赫爾辛基建築三傑快閃漫步',
+                        transportBadge: '市中心步行 / 電車',
+                        description: '依序參觀純白新古典地標「赫爾辛基座堂」、紅磚金頂「烏斯別斯基東正教堂」，以及獲獎無數的波浪木質建築「Oodi 頌歌中央圖書館」。',
+                        locations: [
+                            { name: '赫爾辛基座堂 Helsinki Cathedral', query: 'Helsinki Cathedral' },
+                            { name: '烏斯別斯基東正教堂', query: 'Uspenski Cathedral Helsinki' },
+                            { name: 'Oodi 中央圖書館', query: 'Helsinki Central Library Oodi' }
+                        ]
+                    },
+                    {
+                        time: '22:00 - 22:30',
+                        icon: '🛒',
+                        category: 'food',
+                        title: '夜車前超市大補給（木屋食材採購）',
+                        transportBadge: '車站對面 24 小時營業',
+                        description: '前往火車站對面的 S-market Sokos 超市，採購樽裝飲用水、芬蘭即食麵、早餐麵包及後續兩晚小木屋自煮食材！',
+                        locations: [
+                            { name: 'S-market Sokos Helsinki', query: 'S-market Sokos Helsinki' }
+                        ]
+                    },
+                    {
+                        time: '23:04',
+                        icon: '🚂',
+                        category: 'transport',
+                        title: '【VR 夜臥列車 PYO 273】北上羅凡尼米',
+                        transportBadge: 'VR 雙層臥鋪火車 ‧ 23:04 準點發車',
+                        transportDetail: '返回赫爾辛基中央車站取回行李並登車，入住雙人私人臥鋪包廂，預計翌日 10:58 抵達北極圈羅凡尼米。',
+                        description: '體驗北歐經典聖誕老人特快夜臥列車，在火車搖籃中一路向北駛入北極圈！',
+                        locations: [
+                            { name: '赫爾辛基中央火車站', query: 'Helsinki Central Station' },
+                            { name: '羅凡尼米火車站', query: 'Rovaniemi Railway Station' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'day-0330',
+                dateShort: '3/30 (二)',
+                dateFull: '3月30日（星期二）',
+                region: 'nordic',
+                cityBadge: '🇫🇮 北極圈 Day 2 ‧ 羅凡尼米',
+                title: '抵達北極圈、營火三文魚、聖誕老人村慢遊 & 追極光',
+                summary: '抵達羅凡尼米入住聖誕老人村小木屋，品嚐帳篷木炭烤三文魚、跨越北極圈線與守候極光。',
+                events: [
+                    {
+                        time: '10:58',
+                        icon: '🚂',
+                        category: 'transport',
+                        title: '抵達羅凡尼米火車站 ➔ 前往聖誕老人村',
+                        transportBadge: '8號公車 / Uber / Taxi（約15分鐘）',
+                        transportDetail: '10:58 列車準點抵達羅凡尼米火車站，出站可搭市區 8 號公車或直接叫 Uber / 的士直達 Santa Claus Holiday Village（Tähtikuja 2）。',
+                        description: '踏足北極圈首府羅凡尼米，前往夢幻小木屋度假村！',
+                        locations: [
+                            { name: '羅凡尼米火車站', query: 'Rovaniemi Railway Station' },
+                            { name: 'Santa Claus Holiday Village', query: 'Santa Claus Holiday Village Tahtikuja 2 Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '11:30 - 12:00',
+                        icon: '🏨',
+                        category: 'transport',
+                        title: '度假村辦理入住或寄存行李',
+                        transportBadge: '前台報到',
+                        description: '前往 Santa Claus Holiday Village 接待處辦理 Check-in（若房間尚未整理好可先免費寄存行李）。',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village Reception', query: 'Santa Claus Holiday Village Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '12:00 - 13:30',
+                        icon: '🍽️',
+                        category: 'food',
+                        title: '拉普蘭帳篷木炭現烤三文魚午餐',
+                        transportBadge: '必吃名店 ‧ 建議開門早到',
+                        description: '前往園區內超人氣的傳統薩米帳篷餐廳 Santa\'s Salmon Place，圍坐營火旁品嚐明火現烤的焦香芬蘭三文魚！',
+                        locations: [
+                            { name: 'Santa\'s Salmon Place', query: 'Santas Salmon Place Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '13:30 - 17:30',
+                        icon: '🎅',
+                        category: 'spot',
+                        title: '聖誕老人村慢遊打卡與寄明信片',
+                        transportBadge: '園區步行漫遊',
+                        description: '前往聖誕老人辦公室與正宗聖誕老人合照、跨越地面標示的「北極圈線（66°32\'35"N）」、於聖誕老人郵局蓋北極圈郵戳寄出明信片，並逛北歐精品店。',
+                        locations: [
+                            { name: '聖誕老人辦公室 Santa Claus Office', query: 'Santa Claus Office Rovaniemi' },
+                            { name: '聖誕老人主郵局 Santa Claus Main Post Office', query: 'Santa Claus Main Post Office Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '傍晚 / 夜間',
+                        icon: '🌌',
+                        category: 'food',
+                        title: '木屋自煮晚餐 & 守候北極光',
+                        transportBadge: '木屋私人廚房 + 桑拿',
+                        description: '傍晚使用於赫爾辛基 Sokos 買好的食材在溫暖木屋廚房自煮晚餐、享受私人桑拿；夜間隨時留意極光指數，走出木屋於度假村暗處仰望極光或參加追極光團！',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village', query: 'Santa Claus Holiday Village Rovaniemi' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'day-0331',
+                dateShort: '3/31 (三)',
+                dateFull: '3月31日（星期三）',
+                region: 'nordic',
+                cityBadge: '🎂 北極圈 Day 3 ‧ 破冰船與慶生',
+                title: '重頭戲！Kemi Arktis 破冰船全日遊 & 北極圈生日晚餐',
+                summary: '體驗震撼波羅的海破冰船與冰海漂浮，晚上於北極圈享用浪漫慶生晚餐（雙方案任選）！',
+                isBirthdayDay: true,
+                events: [
+                    {
+                        time: '09:30 - 18:45',
+                        icon: '🚢',
+                        category: 'spot',
+                        title: 'Kemi Arktis 破冰船全日遊（破冰航行 + 冰海漂浮）',
+                        transportBadge: '專車酒店往返接送（約 9 小時）',
+                        transportDetail: '09:30 專車準時於酒店集合出發前往凱米（Kemi），登上 Arktis 破冰船體驗巨輪輾碎厚冰層，並穿上特製「龍蝦裝」防寒衣跳入冰海漂浮，18:45 專車送回度假村。',
+                        description: '整趟旅程最震撼的極地體驗！包含破冰航行、冰面漫步及冰海漂浮體驗，並獲頒專屬破冰證書。',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village（集合點）', query: 'Santa Claus Holiday Village Rovaniemi' },
+                            { name: 'Kemi 凱米破冰船碼頭', query: 'Kemi SnowCastle Resort Finland' }
+                        ]
+                    },
+                    {
+                        time: '18:45 - 19:30',
+                        icon: '🚿',
+                        category: 'transport',
+                        title: '返回木屋梳洗換裝整理',
+                        transportBadge: '準備慶生之夜',
+                        description: '回到溫暖小木屋稍作休息、洗個熱水澡並換上漂亮服裝，迎接北極圈生日慶祝夜！',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village', query: 'Santa Claus Holiday Village Rovaniemi' }
+                        ]
+                    }
+                ],
+                birthdayOptions: {
+                    optionA: {
+                        label: '🕯️ 方案 A：Three Elves 北歐燭光大餐',
+                        subtitle: '暖色吊燈與壁爐火光下的經典拉普蘭饗宴',
+                        time: '19:30 - 21:30',
+                        description: '前往度假村內的 Three Elves Restaurant（建議提前預訂 19:30 並備註 Birthday Celebration），在浪漫壁爐火光下享用慢燉拉普蘭馴鹿肉、北極紅點鮭及芬蘭莓果起司蛋糕。',
+                        locations: [
+                            { name: 'Three Elves Restaurant', query: 'Three Elves Restaurant Rovaniemi' }
+                        ]
+                    },
+                    optionB: {
+                        label: '🥂 方案 B：木屋私房生日宴',
+                        subtitle: '私人桑拿後兩人獨享的極致私密慶生時光',
+                        time: '19:30 - 21:30',
+                        description: '享受完木屋私人桑拿（Sauna）徹底放鬆後，兩人親手煎製預先採購的厚切三文魚扒、頂級牛排與芬蘭拉普蘭起司（Leipäjuusto）配黃金雲莓果醬，開一瓶氣泡酒享受專屬慶生夜！',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village', query: 'Santa Claus Holiday Village Rovaniemi' }
+                        ]
+                    }
+                },
+                afterBirthdayEvent: {
+                    time: '21:30 之後',
+                    icon: '✨',
+                    category: 'spot',
+                    title: '飯後北極圈星空與極光漫步',
+                    transportBadge: '生日夜許願時刻',
+                    description: '慶生晚餐後於聖誕老人村周邊或木屋外仰望北極圈璀璨星空，期待極光女神送上最美的生日禮物！',
+                    locations: [
+                        { name: 'Santa Claus Holiday Village', query: 'Santa Claus Holiday Village Rovaniemi' }
+                    ]
+                }
+            },
+            {
+                id: 'day-0401',
+                dateShort: '4/1 (四)',
+                dateFull: '4月1日（星期四）',
+                region: 'nordic',
+                cityBadge: '🇫🇮 北極圈 Day 4 ‧ 馴鹿與雪地電單車',
+                title: '極地馴鹿農場雪橇體驗 & 雪地電單車狂歡',
+                summary: '上午探訪傳統馴鹿農場乘坐馴鹿雪橇，下午駕駛雪地電單車馳騁拉普蘭雪原！',
+                events: [
+                    {
+                        time: '08:30 - 09:00',
+                        icon: '🍳',
+                        category: 'food',
+                        title: '享用度假村豐盛北歐早餐',
+                        transportBadge: '儲備全天能量',
+                        description: '前往度假村主餐廳享用熱食早餐，為全天戶外雪地活動補充體力。',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village', query: 'Santa Claus Holiday Village Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '09:00 - 12:00',
+                        icon: '🦌',
+                        category: 'spot',
+                        title: '【上午場 GYG 預訂】馴鹿農場參觀 & 500m 馴鹿雪橇',
+                        transportBadge: '09:00 酒店集合專車接送',
+                        transportDetail: '09:00 於酒店指定集合點上車前往馴鹿牧場，深入了解薩米牧民文化、餵食馴鹿並體驗 500 米森林馴鹿雪橇，約 11:30 - 12:00 專車送回度假村。',
+                        description: '近距離接觸溫馴的北極圈馴鹿，坐上木製雪橇悠閒穿梭於銀白雪松林。',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village（集合點）', query: 'Santa Claus Holiday Village Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '12:00 - 14:10',
+                        icon: '🍽️',
+                        category: 'food',
+                        title: '園區午餐 & 更換全套極地防寒裝備',
+                        transportBadge: '午餐 + 午休整裝',
+                        description: '12:00 - 13:30 於聖誕老人村園區內享用午餐，13:30 - 14:10 回木屋稍作休息並穿好保暖打底衣物（活動公司亦會提供連身防寒服與頭盔）。',
+                        locations: [
+                            { name: 'Santa Claus Village 餐飲區', query: 'Santa Claus Village Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '14:10 - 17:00',
+                        icon: '🏍️',
+                        category: 'spot',
+                        title: '【下午場 GYG 預訂】雪地電單車（Snowmobile）導賞團',
+                        transportBadge: '14:10 度假村集合點報到（記得帶駕駛執照正本！）',
+                        transportDetail: '14:10 於 Santa Claus Holiday Village 集合點報到上車（駕駛者請務必攜帶有效駕駛執照正本），約 16:30 / 17:00 活動結束返回木屋。',
+                        description: '由專業嚮導帶領駕駛雪地電單車高速奔馳於冰封河流與白雪森林之間，體驗速度與激情的極地快感！',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village（集合點）', query: 'Santa Claus Holiday Village Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '晚上',
+                        icon: '🌌',
+                        category: 'food',
+                        title: '木屋自煮溫馨晚餐 & 最後一晚夜觀極光',
+                        transportBadge: '北極圈壓軸夜',
+                        description: '在木屋烹調熱騰騰晚餐並再次享受芬蘭桑拿，把握在北極圈的最後一晚守候極光。',
+                        locations: [
+                            { name: 'Santa Claus Holiday Village', query: 'Santa Claus Holiday Village Rovaniemi' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'day-0402',
+                dateShort: '4/2 (五)',
+                dateFull: '4月2日（星期五）',
+                region: 'nordic',
+                cityBadge: '🇫🇮 羅凡尼米 Day 5 ➔ 夜車南下',
+                title: '市中心寄存行李、極地博物館、北歐設計購物 ➔ VR 夜車回程',
+                summary: '退房前往羅凡尼米市中心，參觀 Arktikum 博物館、掃貨北歐設計品牌，晚間搭夜臥列車返回赫爾辛基。',
+                events: [
+                    {
+                        time: '10:00 - 11:00',
+                        icon: '🧳',
+                        category: 'transport',
+                        title: '度假村退房 ➔ 市中心 K-Market Toriportti 寄存行李',
+                        transportBadge: '8號公車 / Uber 至市中心',
+                        transportDetail: '10:00 - 10:30 辦理 Santa Claus Holiday Village 退房搭車前往羅凡尼米市中心；10:30 - 11:00 至 K-Market Toriportti 寄存大件行李（或使用 GYG Insider 行李寄存服務）。',
+                        description: '將大件行李妥善寄存在市中心，輕鬆逛博物館與商場！',
+                        locations: [
+                            { name: 'K-Market Toriportti（行李寄存）', query: 'K-Market Toriportti Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '11:00 - 13:30',
+                        icon: '🏛️',
+                        category: 'spot',
+                        title: '參觀北極圈科學博物館（Arktikum）',
+                        transportBadge: '玻璃長廊建築地標',
+                        description: '參觀拉普蘭最具代表性的 Arktikum 博物館，透過互動展覽深入了解北極圈極光科學、極地生態與薩米原住民歷史，其 172 米長的玻璃走廊更是絕美打卡位。',
+                        locations: [
+                            { name: '北極圈科學博物館 Arktikum', query: 'Arktikum Pohjoisranta 4 Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '13:30 - 17:30',
+                        icon: '🛍️',
+                        category: 'spot',
+                        title: '市中心北歐設計購物與下午茶',
+                        transportBadge: 'Lordi\'s Square 周邊商場',
+                        description: '漫步於市中心 Lordi\'s Square 廣場周邊的 Sampokeskus 與 Rinteenkulma 商場，盡情選購芬蘭國寶級品牌 Marimekko、Iittala 玻璃器皿、Moomin 姆明周邊，並逛逛傳統工藝店 Lauri Handicrafts 欣賞薩米木雕與馴鹿角手工藝品。',
+                        locations: [
+                            { name: 'Lordi\'s Square 羅凡尼米中心廣場', query: 'Lordis Square Rovaniemi' },
+                            { name: 'Sampokeskus 購物中心（Marimekko / Iittala）', query: 'Sampokeskus Rovaniemi' },
+                            { name: 'Lauri Handicrafts 薩米工藝店', query: 'Lauri Handicrafts Pohjolankatu 25 Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '17:30 - 19:30',
+                        icon: '🍽️',
+                        category: 'food',
+                        title: '市中心享用道地拉普蘭風味晚餐',
+                        transportBadge: '上火車前豐盛晚餐',
+                        description: '於羅凡尼米市中心餐廳（如 Nili Restaurant 或 Gustav Kitchen & Bar）品嚐最後一頓正宗拉普蘭料理。',
+                        locations: [
+                            { name: 'Nili Restaurant 拉普蘭餐廳', query: 'Nili Restaurant Valtakatu 20 Rovaniemi' }
+                        ]
+                    },
+                    {
+                        time: '19:30 - 21:00',
+                        icon: '🚂',
+                        category: 'transport',
+                        title: '取回行李 ➔ 乘搭【VR 夜臥列車 PYO 274】返回赫爾辛基',
+                        transportBadge: 'VR 夜臥列車 PYO 274 ‧ 21:00 發車',
+                        transportDetail: '19:30 - 20:00 返回 K-Market Toriportti 取回寄存行李，前往羅凡尼米火車站；21:00 準時登車南下（預計翌日 09:15 抵達赫爾辛基）。',
+                        description: '告別美麗的北極圈雪國，搭乘夜臥列車返回赫爾辛基。',
+                        locations: [
+                            { name: 'K-Market Toriportti', query: 'K-Market Toriportti Rovaniemi' },
+                            { name: '羅凡尼米火車站', query: 'Rovaniemi Railway Station' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'day-0403',
+                dateShort: '4/3 (六)',
+                dateFull: '4月3日（星期六）',
+                region: 'nordic',
+                cityBadge: '🇫🇮 赫爾辛基 Day 6 ‧ 最後掃貨',
+                title: '晨光返抵赫爾辛基、老市場三文魚湯、岩石教堂 & 最後掃貨',
+                summary: '早抵赫爾辛基品嚐經典三文魚濃湯、參觀岩石教堂、Esplanadi 大道最後衝刺掃貨與早晚餐！',
+                events: [
+                    {
+                        time: '09:15',
+                        icon: '🚂',
+                        category: 'transport',
+                        title: '列車抵達赫爾辛基中央火車站並寄放行李',
+                        transportBadge: '中央車站置物櫃寄存',
+                        description: '09:15 準點抵達赫爾辛基中央火車站，將大件行李寄存在車站儲物櫃，輕便展開市區一日遊。',
+                        locations: [
+                            { name: '赫爾辛基中央火車站', query: 'Helsinki Central Station' }
+                        ]
+                    },
+                    {
+                        time: '09:30 - 11:30',
+                        icon: '🐟',
+                        category: 'food',
+                        title: '老市場大廳熱奶油三文魚濃湯 & 岩石教堂',
+                        transportBadge: '美食 + 建築奇蹟',
+                        description: '先前往海港邊的「老市場大廳（Old Market Hall）」人氣攤位 Soppakeittiö 品嚐超暖胃的芬蘭傳統熱奶油三文魚濃湯（Lohikeitto）；隨後前往開鑿於整塊天然花崗岩中的「聖殿廣場教堂（岩石教堂）」。',
+                        locations: [
+                            { name: '老市場大廳 Old Market Hall / Soppakeittiö', query: 'Old Market Hall Eteläranta Helsinki' },
+                            { name: '聖殿廣場教堂（岩石教堂）', query: 'Temppeliaukio Church Lutherinkatu 3 Helsinki' }
+                        ]
+                    },
+                    {
+                        time: '11:30 - 13:30',
+                        icon: '🛍️',
+                        category: 'spot',
+                        title: 'Esplanadi 大道與 Forum 商場旗艦店掃貨',
+                        transportBadge: '芬蘭品牌最後衝刺',
+                        description: '前往 Forum 商場的 Moomin Shop 專賣店，以及位於綠蔭大道上的 Marimekko Esplanadi 旗艦店補齊所有心頭好！',
+                        locations: [
+                            { name: 'Moomin Shop Forum 店', query: 'Moomin Shop Forum Mannerheimintie 20 Helsinki' },
+                            { name: 'Marimekko Esplanadi 旗艦店', query: 'Marimekko Pohjoisesplanadi 33 Helsinki' }
+                        ]
+                    },
+                    {
+                        time: '13:30 - 14:30',
+                        icon: '🛒',
+                        category: 'spot',
+                        title: 'Sokos 超市伴手禮最後補給 & 回車站取行李',
+                        transportBadge: 'Fazer 朱古力 & 姆明軟糖',
+                        description: '於 Sokos 百貨超市採購芬蘭國民 Fazer 藍色牛奶朱古力、姆明水果軟糖等辦公室手信，隨後返回中央火車站取出寄存行李。',
+                        locations: [
+                            { name: 'Sokos Helsinki 百貨超市', query: 'Sokos Helsinki Mannerheimintie 9' },
+                            { name: '赫爾辛基中央火車站', query: 'Helsinki Central Station' }
+                        ]
+                    },
+                    {
+                        time: '14:30 - 17:30',
+                        icon: '☕',
+                        category: 'food',
+                        title: '市中心北歐咖啡館下午茶放鬆時光',
+                        transportBadge: '享受芬蘭咖啡文化',
+                        description: '帶著行李在車站周邊舒適咖啡館（如 Fazer Café Kluuvikatu 百年旗艦咖啡店）享用肉桂捲與手沖咖啡，悠閒休息整理退稅單據。',
+                        locations: [
+                            { name: 'Fazer Café Kluuvikatu 3', query: 'Fazer Café Kluuvikatu 3 Helsinki' }
+                        ]
+                    },
+                    {
+                        time: '17:30 - 19:00',
+                        icon: '🍽️',
+                        category: 'food',
+                        title: 'Early Dinner（北歐特色早晚餐）',
+                        transportBadge: '登機前豐盛一餐',
+                        description: '於市中心知名芬蘭傳統餐廳 Savotta（俯瞰大教堂廣場）或 Konstan Mesta 享用豐盛北歐傳統晚餐。',
+                        locations: [
+                            { name: 'Restaurant Savotta', query: 'Restaurant Savotta Aleksanterinkatu 22 Helsinki' },
+                            { name: 'Konstan Mesta', query: 'Konstan Mesta Hietalahdenkatu 14 Helsinki' }
+                        ]
+                    },
+                    {
+                        time: '19:30 - 20:30+',
+                        icon: '🚆',
+                        category: 'transport',
+                        title: '搭乘 P / I 區間火車前往機場 ➔ 退稅與免稅店衝刺',
+                        transportBadge: 'HSL P/I 線火車直達 HEL 機場',
+                        transportDetail: '19:30 - 20:30 搭乘 P/I 線區間火車直達赫爾辛基萬塔機場（HEL）；20:30 後辦理 Check-in、託運行李、海關蓋章辦理 Global Blue / Planet 退稅，並在機場免稅區 Moomin Shop 做最後衝刺！',
+                        description: '預留充裕時間辦理歐盟離境退稅手續與免稅購物。',
+                        locations: [
+                            { name: '赫爾辛基萬塔機場 HEL', query: 'Helsinki Airport' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'day-0404',
+                dateShort: '4/4 (日)',
+                dateFull: '4月4日（星期日）',
+                region: 'hongkong',
+                cityBadge: '🇭🇰 返抵香港',
+                title: '離境飛抵香港，圓滿結束跨國夢幻之旅！',
+                summary: '凌晨搭乘芬蘭航空直飛香港，傍晚平安返抵香港國際機場。',
+                events: [
+                    {
+                        time: '00:35',
+                        icon: '🛫',
+                        category: 'transport',
+                        title: '【航班 AY099】乘搭芬蘭航空直飛香港',
+                        transportBadge: 'Finnair AY099',
+                        description: '凌晨 00:35 於赫爾辛基萬塔機場起飛，直飛返回香港。',
+                        locations: [
+                            { name: '赫爾辛基萬塔機場 HEL', query: 'Helsinki Airport' }
+                        ]
+                    },
+                    {
+                        time: '17:40',
+                        icon: '🛬',
+                        category: 'transport',
+                        title: '順利返抵香港國際機場（HKG T1）',
+                        transportBadge: '圓滿結束 11日10夜旅程',
+                        description: '下午 17:40 平安降落香港國際機場一號客運大樓，帶著滿滿的巴黎浪漫回憶、城堡婚禮喜悅與北極圈慶生感動回家！🎉',
+                        locations: [
+                            { name: '香港國際機場 HKG T1', query: 'Hong Kong International Airport Terminal 1' }
+                        ]
+                    }
+                ]
+            }
+        ];
 
-      <!-- 4/1 -->
-      <article id="day-0401" class="day-card">
-        <div class="day-header finland-theme">
-          <div>
-            <span class="day-date-badge">2027年4月1日 (四) · Day 8</span>
-            <h2 class="day-title">北極圈雪地冒險日</h2>
-          </div>
-          <span class="region-tag region-finland">🇫🇮 羅凡尼米</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">09:30 - 12:30</span>
-            <div class="event-title">哈士奇雪橇 (Husky Safari) 奔馳雪原</div>
-            <div class="transit-note">🚐 專車接送或步行約 10-15 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Husky+Park+Arctic+Circle+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Husky Park)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">13:00 - 14:30</span>
-            <div class="event-title">午餐休息（營火熱飲小食或返回度假村用餐）</div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">15:00 - 17:30</span>
-            <div class="event-title">馴鹿雪橇 (Reindeer Sleigh Ride) 體驗拉普蘭薩米文化</div>
-            <div class="transit-note">🚶 聖誕老人村園區內步行約 5 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Santa+Claus+Reindeer+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (馴鹿雪橇營地)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">20:30 - 23:30</span>
-            <div class="event-title">雪地電單車追極光團 (Snowmobile Aurora Hunting)</div>
-            <div class="transit-note">🚐 導賞團專車於度假村接送，深入無光害荒野追極光</div>
-          </div>
-        </div>
-      </article>
+        // ==========================================
+        // 3. 狀態管理與互動控制
+        // ==========================================
+        let currentDayFilter = 'ALL';
+        let currentCategoryFilter = 'ALL';
+        let currentSearchQuery = '';
+        let activeSplitRoute = 'routeA'; // 'routeA' | 'routeB'
+        let activeBirthdayOption = 'optionA'; // 'optionA' | 'optionB'
 
-      <!-- 4/2 -->
-      <article id="day-0402" class="day-card">
-        <div class="day-header finland-theme">
-          <div>
-            <span class="day-date-badge">2027年4月2日 (五) · Day 9</span>
-            <h2 class="day-title">慢活北極圈 &amp; 夜臥列車返赫爾辛基</h2>
-          </div>
-          <span class="region-tag region-finland">🇫🇮 羅凡尼米</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">11:00</span>
-            <div class="event-title">度假村退房並寄存行李於前台</div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">11:30 - 17:00</span>
-            <div class="event-title">聖誕老人村最後補貨：Marimekko / Iittala Outlet &amp; Marttiini 芬蘭刀店</div>
-            <div class="transit-note">🚶 聖誕老人村購物中心步行約 3 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Marimekko+Outlet+Rovaniemi+Arctic+Circle" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Marimekko Outlet)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">17:30 - 19:30</span>
-            <div class="event-title">享用最後一頓拉普蘭晚餐</div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">20:00</span>
-            <div class="event-title">乘的士前往羅凡尼米火車站</div>
-            <div class="transit-note">🚕 的士車程約 15 分鐘</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Rovaniemi+Railway+Station" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (羅凡尼米火車站)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">21:00 - 09:15+1</span>
-            <div class="event-title">搭乘 VR 夜臥列車 PYO 274 返回赫爾辛基</div>
-            <div class="transit-note">🛌 臥鋪車程約 12 小時 15 分鐘</div>
-          </div>
-        </div>
-      </article>
+        // 生成 Google Maps 搜尋 URL
+        function getGoogleMapsUrl(query) {
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        }
 
-      <!-- 4/3 -->
-      <article id="day-0403" class="day-card">
-        <div class="day-header finland-theme">
-          <div>
-            <span class="day-date-badge">2027年4月3日 (六) · Day 10</span>
-            <h2 class="day-title">赫爾辛基深度漫遊 &amp; 深夜返港</h2>
-          </div>
-          <span class="region-tag region-finland">🇫🇮 赫爾辛基</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">09:15</span>
-            <div class="event-title">抵達赫爾辛基中央火車站，寄存大型行李</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Helsinki+Central+Railway+Station" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (赫爾辛基中央車站)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">10:00 - 12:30</span>
-            <div class="event-title">參觀岩石教堂 (Temppeliaukio Church) &amp; 頌歌中央圖書館 (Oodi)</div>
-            <div class="transit-note">🚶 從火車站步行約 12-15 分鐘（兩大建築名勝相距約 10 分鐘步程）</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Temppeliaukio+Church+Helsinki" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (岩石教堂)</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=Oodi+Helsinki+Central+Library" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Oodi 圖書館)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">13:00 - 15:00</span>
-            <div class="event-title">老農貿市場 (Old Market Hall) 享用海鮮午餐</div>
-            <div class="transit-note">🚶 步行約 15 分鐘或搭電車 2 號線（約 6 分鐘）至海濱市場</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Old+Market+Hall+Helsinki" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (老農貿市場)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">15:30 - 19:30</span>
-            <div class="event-title">Stockmann 百貨公司 &amp; Kamppi 購物中心最後退稅掃貨</div>
-            <div class="transit-note">🚶 從市場步行約 8 分鐘至市中心購物區</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Stockmann+Helsinki" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (Stockmann 百貨)</a>
-            </div>
-          </div>
-          <div class="timeline-item finland-dot">
-            <span class="time-pill">20:30</span>
-            <div class="event-title">返回火車站取行李，搭乘機場火車前往赫爾辛基機場 (HEL)</div>
-            <div class="transit-note">🚆 I / P 線機場火車車程約 30 分鐘，抵達後辦理歐盟離境退稅與登機</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Helsinki+Airport" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (HEL 機場)</a>
-            </div>
-          </div>
-        </div>
-      </article>
+        // 渲染地點膠囊按鈕 HTML
+        function renderLocationPills(locations, region = 'paris') {
+            if (!locations || locations.length === 0) return '';
+            const pillHoverClass = region === 'nordic'
+                ? 'hover:bg-emerald-50 hover:border-emerald-400 hover:text-emerald-800'
+                : 'hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900';
 
-      <!-- 4/4 -->
-      <article id="day-0404" class="day-card">
-        <div class="day-header transit-theme">
-          <div>
-            <span class="day-date-badge">2027年4月4日 (日) · Day 11</span>
-            <h2 class="day-title">平安返抵香港</h2>
-          </div>
-          <span class="region-tag region-transit">🇭🇰 歸途</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="time-pill">00:35 - 17:40</span>
-            <div class="event-title">搭乘芬蘭航空 AY099 直飛香港</div>
-            <div class="transit-note">✈️ 飛行時間約 12 小時 05 分鐘，圓滿結束巴黎與芬蘭極光之旅</div>
-            <div class="map-btn-group">
-              <a href="https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport" target="_blank" rel="noopener" class="map-btn">📍 Google Maps (香港國際機場)</a>
-            </div>
-          </div>
-        </div>
-      </article>
+            return `
+                <div class="flex flex-wrap gap-2 mt-3 pt-2.5 border-t border-slate-100">
+                    ${locations.map(loc => `
+                        <a href="${getGoogleMapsUrl(loc.query)}" target="_blank" rel="noopener noreferrer"
+                           title="在 Google Maps 中開啟：${loc.name}"
+                           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200/90 shadow-2xs transition-all duration-150 ${pillHoverClass} active:scale-95 group">
+                            <span class="text-rose-500 group-hover:scale-110 transition-transform">📍</span>
+                            <span>${loc.name}</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-slate-600"></i>
+                        </a>
+                    `).join('')}
+                </div>
+            `;
+        }
 
-    </section>
+        // 渲染跨國航班與夜臥列車票券
+        function renderTickets() {
+            const container = document.getElementById('tickets-grid');
+            container.innerHTML = ticketsData.map(t => {
+                const isFlight = t.type === 'flight';
+                const headerBg = t.theme === 'paris'
+                    ? 'bg-gradient-to-r from-paris-navy to-paris-slate'
+                    : 'bg-gradient-to-r from-nordic-night to-nordic-ice';
+                const badgeColor = isFlight
+                    ? 'bg-amber-400/20 text-amber-200 border-amber-300/30'
+                    : 'bg-emerald-400/20 text-emerald-200 border-emerald-300/30';
+                const iconClass = isFlight ? 'fa-plane' : 'fa-train';
 
-    <!-- ==================== TAB 2: 交通與住宿 ==================== -->
-    <section id="tab-transit" class="tab-panel">
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <!-- 票券頂部 -->
+                            <div class="${headerBg} px-4 py-3 text-white flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid ${iconClass} text-xs opacity-90"></i>
+                                    <span class="text-xs font-medium opacity-95">${t.carrier}</span>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">
+                                    ${t.code}
+                                </span>
+                            </div>
 
-      <!-- Flights -->
-      <div class="section-card">
-        <h2 class="section-heading"><span>✈️ 芬蘭航空航班總覽 (Finnair)</span></h2>
-        <div class="info-row">
-          <span class="info-badge">2027/03/25 (四) · AY100</span>
-          <div class="info-main">香港 (HKG T1) 21:45 ➔ 赫爾辛基 (HEL) 05:45+1</div>
-          <div class="info-sub">飛行時間約 13 小時</div>
-        </div>
-        <div class="info-row">
-          <span class="info-badge">2027/03/26 (五) · AY1571</span>
-          <div class="info-main">赫爾辛基 (HEL) 07:40 ➔ 巴黎戴高樂 (CDG 2B) 09:50</div>
-          <div class="info-sub">飛行時間約 3 小時 10 分鐘（轉機時間 1 小時 55 分鐘）</div>
-        </div>
-        <div class="info-row">
-          <span class="info-badge">2027/03/29 (一) · AY1572</span>
-          <div class="info-main">巴黎戴高樂 (CDG 2B) 10:45 ➔ 赫爾辛基 (HEL) 14:20</div>
-          <div class="info-sub">飛行時間約 3 小時 05 分鐘</div>
-        </div>
-        <div class="info-row">
-          <span class="info-badge">2027/04/04 (日) · AY099</span>
-          <div class="info-main">赫爾辛基 (HEL) 00:35 ➔ 香港 (HKG T1) 17:40</div>
-          <div class="info-sub">飛行時間約 12 小時 05 分鐘</div>
-        </div>
-      </div>
+                            <!-- 票券日期 -->
+                            <div class="px-4 pt-3 pb-1">
+                                <span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-calendar text-slate-400"></i>
+                                    ${t.date}
+                                </span>
+                            </div>
 
-      <!-- VR Sleeper Trains -->
-      <div class="section-card">
-        <h2 class="section-heading"><span>🚆 芬蘭 VR 北極圈雙層夜臥列車</span></h2>
-        <div class="info-row">
-          <span class="info-badge">2027/03/29 - 03/30 · PYO 273</span>
-          <div class="info-main">赫爾辛基中央站 (HEL) 23:04 ➔ 羅凡尼米 (ROV) 10:58+1</div>
-          <div class="info-sub">車程約 11 小時 54 分鐘</div>
-          <div class="map-btn-group">
-            <a href="https://www.google.com/maps/search/?api=1&query=Helsinki+Central+Railway+Station" target="_blank" rel="noopener" class="map-btn">📍 赫爾辛基中央站</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Rovaniemi+Railway+Station" target="_blank" rel="noopener" class="map-btn">📍 羅凡尼米站</a>
-          </div>
-        </div>
-        <div class="info-row">
-          <span class="info-badge">2027/04/02 - 04/03 · PYO 274</span>
-          <div class="info-main">羅凡尼米 (ROV) 21:00 ➔ 赫爾辛基中央站 (HEL) 09:15+1</div>
-          <div class="info-sub">車程約 12 小時 15 分鐘</div>
-        </div>
-      </div>
+                            <!-- 起訖點與時間 -->
+                            <div class="px-4 py-3 flex items-center justify-between gap-2">
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-2xl font-extrabold text-slate-900 tracking-tight">${t.fromCode}</div>
+                                    <div class="text-base font-bold text-slate-800">${t.depTime}</div>
+                                    <a href="${getGoogleMapsUrl(t.fromMap)}" target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-rose-600 mt-0.5 truncate max-w-full transition">
+                                        <span>📍</span><span class="truncate underline decoration-slate-300">${t.fromName}</span>
+                                    </a>
+                                </div>
 
-      <!-- Hotels & Key Locations -->
-      <div class="section-card">
-        <h2 class="section-heading"><span>🏨 住宿酒店與重要地點</span></h2>
-        <div class="info-row">
-          <span class="info-badge">🇫🇷 巴黎住宿 · 3/26 - 3/29 (3 晚)</span>
-          <div class="info-main">Citadines Les Halles Paris</div>
-          <div class="info-sub">📍 4 Rue des Innocents, 75001 Paris（Châtelet - Les Halles 站步行 2 分鐘）</div>
-          <div class="map-btn-group">
-            <a href="https://www.google.com/maps/search/?api=1&query=Citadines+Les+Halles+Paris" target="_blank" rel="noopener" class="map-btn">📍 Google Maps 導航</a>
-          </div>
-        </div>
-        <div class="info-row">
-          <span class="info-badge">🇫🇮 北極圈住宿 · 3/30 - 4/2 (3 晚)</span>
-          <div class="info-main">Santa Claus Holiday Village</div>
-          <div class="info-sub">📍 Tähtikuja 2, 96930 Rovaniemi（聖誕老人村獨立木屋，內設私人桑拿）</div>
-          <div class="map-btn-group">
-            <a href="https://www.google.com/maps/search/?api=1&query=Santa+Claus+Holiday+Village+Rovaniemi" target="_blank" rel="noopener" class="map-btn">📍 Google Maps 導航</a>
-          </div>
-        </div>
-        <div class="info-row">
-          <span class="info-badge">💒 3/28 波波婚禮集合點與城堡</span>
-          <div class="info-main">集合點：Pullman Paris Centre - Bercy (11:00)</div>
-          <div class="info-sub">📍 1 Rue de Libourne, 75012 Paris ➔ 專車前往 Château Santeny</div>
-          <div class="map-btn-group">
-            <a href="https://www.google.com/maps/search/?api=1&query=Pullman+Paris+Centre+-+Bercy" target="_blank" rel="noopener" class="map-btn">📍 Pullman Bercy 集合點</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Château+Santeny" target="_blank" rel="noopener" class="map-btn">📍 Château Santeny 城堡</a>
-          </div>
-        </div>
-      </div>
+                                <div class="flex flex-col items-center px-2 shrink-0">
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">${isFlight ? 'DIRECT' : 'SLEEPER'}</span>
+                                    <div class="flex items-center gap-1 text-slate-300">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                                        <span class="w-8 sm:w-10 border-t-2 border-dashed border-slate-300"></span>
+                                        <i class="fa-solid ${iconClass} text-xs ${t.theme === 'paris' ? 'text-amber-600' : 'text-emerald-600'}"></i>
+                                        <span class="w-8 sm:w-10 border-t-2 border-dashed border-slate-300"></span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                                    </div>
+                                </div>
 
-    </section>
+                                <div class="flex-1 min-w-0 text-right">
+                                    <div class="text-2xl font-extrabold text-slate-900 tracking-tight">${t.toCode}</div>
+                                    <div class="text-base font-bold text-slate-800">${t.arrTime}</div>
+                                    <a href="${getGoogleMapsUrl(t.toMap)}" target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center justify-end gap-1 text-[11px] text-slate-500 hover:text-rose-600 mt-0.5 truncate max-w-full transition">
+                                        <span>📍</span><span class="truncate underline decoration-slate-300">${t.toName}</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
 
-    <!-- ==================== TAB 3: 手信清單 ==================== -->
-    <section id="tab-souvenirs" class="tab-panel">
+                        <!-- 虛線分隔與備註 -->
+                        <div class="ticket-divider border-t border-dashed border-slate-200 bg-slate-50/70 px-4 py-2.5">
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                <span class="font-semibold text-slate-700">💡 貼士：</span>${t.tip}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
 
-      <!-- Paris Souvenirs -->
-      <div class="section-card">
-        <h2 class="section-heading">
-          <span>🇫🇷 巴黎必買手信清單</span>
-          <span id="souvenir-count" style="font-size: 0.82rem; color: var(--primary);">0 / 10 已購</span>
-        </h2>
-        <div class="check-list">
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-p1" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🍮 Stohrer / Aux Merveilleux de Fred 紙盒裝可麗露 (Canelé)</span>
-              <span class="check-note">建議 3/28 傍晚買紙盒裝避免水氣變軟；回港用氣炸鍋或烤箱 180°C 回烤 3–5 分鐘即恢復酥脆！</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-p2" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🍵 Kusmi Tea 迷你鐵罐 5 入禮盒（同事手信首選）</span>
-              <span class="check-note">3/28 瑪黑區專門店購買，包裝精緻得體。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-p3" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🍪 Monoprix 超市零食（Bonne Maman 小塔餅、黑松露薯片）</span>
-              <span class="check-note">酒店旁 Monoprix Les Halles 採購，派街坊性價比最高。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-p4" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🧴 法式藥妝護膚品（La Roche-Posay B5 / Caudalie / Nuxe）</span>
-              <span class="check-note">法國藥妝店價格遠低於香港，單筆滿 €100 記得索取退稅單。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-p5" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🏰 巴黎迪士尼限定紀念品 &amp; 玻璃魔杖</span>
-              <span class="check-note">3/27 城堡底層 Merlin l'Enchanteur 玻璃工藝店及限定公仔。</span>
-            </span>
-          </label>
-        </div>
-      </div>
+        // 渲染日期篩選標籤列
+        function renderDayFilterBar() {
+            const bar = document.getElementById('day-filter-bar');
+            const dayButtons = itineraryData.map(day => `
+                <button onclick="selectDayFilter('${day.id}')" data-day="${day.id}"
+                        class="day-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+                    ${day.dateShort}
+                </button>
+            `).join('');
+            bar.insertAdjacentHTML('beforeend', dayButtons);
+        }
 
-      <!-- Finland Souvenirs -->
-      <div class="section-card">
-        <h2 class="section-heading"><span>🇫🇮 芬蘭必買手信清單</span></h2>
-        <div class="check-list">
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-f1" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🍫 Fazer 經典藍色牛奶朱古力 / Geisha 榛子朱古力</span>
-              <span class="check-note">芬蘭國民朱古力，超市大包裝買回來派同事最受歡迎。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-f2" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🦛 Moomin 姆明馬克杯與周邊商品</span>
-              <span class="check-note">聖誕老人村專賣店或 4/3 赫爾辛基 Stockmann 百貨購買季節限定款。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-f3" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🌺 Marimekko 經典罌粟花帆布袋 / 家品 / 化妝袋</span>
-              <span class="check-note">羅凡尼米 Outlet 或赫爾辛基旗艦店購買，單筆滿 €40 即可辦退稅。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-f4" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">🫐 北極圈雲莓果醬 (Cloudberry Jam)</span>
-              <span class="check-note">珍貴的北極圈金黃漿果，配芝士或吐司極佳。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="souv-f5" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">📮 聖誕老人村官方明信片 &amp; 跨越北極圈證書</span>
-              <span class="check-note">蓋上北極圈專屬郵戳（可選即時寄出或今年聖誕節才寄達）。</span>
-            </span>
-          </label>
-        </div>
-      </div>
+        // 單個時間節點 HTML 生成
+        function renderEventItem(ev, region) {
+            const isTransport = ev.category === 'transport';
+            const badgeStyle = isTransport
+                ? 'bg-sky-50 text-sky-800 border-sky-200'
+                : (region === 'nordic' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200');
 
-      <!-- Custom Gift Tracker -->
-      <div class="section-card">
-        <h2 class="section-heading"><span>📝 新增親友禮物備忘</span></h2>
-        <div class="gift-form">
-          <div class="gift-form-row">
-            <input type="text" id="gift-who" class="text-input" placeholder="送給誰（例：媽咪 / 同事 A）">
-            <input type="text" id="gift-what" class="text-input" placeholder="禮物內容（例：Marimekko 帆布袋）">
-          </div>
-          <button class="add-btn" onclick="addGift()">➕ 加入禮物清單</button>
-        </div>
-        <div id="custom-gifts-container" class="check-list"></div>
-      </div>
+            return `
+                <div class="relative pl-6 sm:pl-8 pb-6 last:pb-0 group">
+                    <!-- 時間軸垂直線 -->
+                    <div class="absolute left-[7px] sm:left-[9px] top-2 bottom-0 w-0.5 bg-slate-200 group-last:hidden"></div>
+                    <!-- 時間軸圓點 -->
+                    <div class="absolute left-0 sm:left-[2px] top-1.5 w-4 h-4 rounded-full bg-white border-2 ${region === 'nordic' ? 'border-emerald-500' : 'border-amber-500'} shadow-2xs"></div>
 
-    </section>
+                    <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-2xs hover:border-slate-300 transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-900">
+                                <span class="text-base">${ev.icon}</span>
+                                <span>${ev.time}</span>
+                            </span>
+                            ${ev.transportBadge ? `
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${badgeStyle}">
+                                    ${ev.transportBadge}
+                                </span>
+                            ` : ''}
+                        </div>
 
-    <!-- ==================== TAB 4: 行李與穿搭 ==================== -->
-    <section id="tab-packing" class="tab-panel">
+                        <h4 class="text-sm sm:text-base font-bold text-slate-800 mb-1.5">${ev.title}</h4>
 
-      <!-- Weather Table -->
-      <div class="section-card">
-        <h2 class="section-heading"><span>🌤️ 兩地氣溫對照表 (3/25 - 4/4)</span></h2>
-        <table class="weather-table">
-          <thead>
-            <tr>
-              <th>地區與日期</th>
-              <th>預計氣溫</th>
-              <th>天氣與體感</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>🇫🇷 巴黎</strong><br><span style="font-size:0.78rem;color:#64748B;">3/26 - 3/29</span></td>
-              <td><strong>7°C 至 15°C</strong></td>
-              <td>早春微涼、偶有陣雨；迪士尼夜間煙花時段偏冷。</td>
-            </tr>
-            <tr>
-              <td><strong>🇫🇮 赫爾辛基</strong><br><span style="font-size:0.78rem;color:#64748B;">3/29 &amp; 4/3</span></td>
-              <td><strong>-2°C 至 5°C</strong></td>
-              <td>濱海風大乾冷，積雪融化路面偶有濕滑。</td>
-            </tr>
-            <tr>
-              <td><strong>❄️ 羅凡尼米 / Kemi</strong><br><span style="font-size:0.78rem;color:#64748B;">3/30 - 4/2</span></td>
-              <td><strong>-12°C 至 -2°C</strong></td>
-              <td>破冰船甲板海風及夜間等極光體感可達 -15°C 以下。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+                        ${ev.transportDetail ? `
+                            <div class="mb-2 px-3 py-2 rounded-lg bg-slate-50 border-l-3 border-sky-500 text-xs text-slate-700 leading-relaxed">
+                                <span class="font-bold text-sky-800">🚆 交通詳情：</span>${ev.transportDetail}
+                            </div>
+                        ` : ''}
 
-      <!-- Finnish Sauna Guide -->
-      <div class="section-card">
-        <h2 class="section-heading"><span>🧖‍♀️ 芬蘭桑拿穿搭與禮儀指南</span></h2>
-        <div class="info-row">
-          <span class="info-badge">🪵 木屋私人桑拿 (Santa Claus Holiday Village)</span>
-          <div class="info-main">桑拿房內：全裸或圍大浴巾（木凳墊乾毛巾）</div>
-          <div class="info-sub">衝出雪地降溫拍照：穿上<strong>泳衣 ＋ 塑膠防滑拖鞋</strong>，體驗極地「冰火兩重天」。</div>
-        </div>
-        <div class="info-row">
-          <span class="info-badge">🏛️ 公共桑拿禮儀</span>
-          <div class="info-main">傳統男女分開桑拿須全裸；男女混合現代桑拿須穿泳衣</div>
-          <div class="info-sub">進入前<strong>務必除下所有金屬飾物</strong>（項鍊、戒指、耳環、手錶、金屬框眼鏡），以免高溫導熱燙傷皮膚；局前後多補充水分。</div>
-        </div>
-      </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${ev.description}</p>
 
-      <!-- Onion Layering Checklist -->
-      <div class="section-card">
-        <h2 class="section-heading"><span>🧥 洋蔥式衣物與裝備打包清單</span></h2>
-        <div class="check-list">
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-1" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">極地防風防水長版羽絨服 (1 件) ＋ 巴黎春日風衣 (1 件)</span>
-              <span class="check-note">巴黎白天穿風衣上鏡舒適；芬蘭全程及迪士尼看煙花穿厚羽絨。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-2" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">美利奴羊毛 / 超極暖發熱內衣 (3–4 件) ＋ 抓絨衣 / 毛衣</span>
-              <span class="check-note">室內暖氣高達 22°C，洋蔥式穿法方便進入餐廳或夜車時穿脫。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-3" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">芬蘭雪地防風防水雪褲 (1–2 條) ＋ 保暖打底褲</span>
-              <span class="check-note">破冰船甲板、雪地電單車與馴鹿雪橇必備（普通牛仔褲在雪地會吸濕結冰）。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-4" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">高筒防滑防水雪靴 (Vibram/深紋底) ＋ 巴黎好走波鞋</span>
-              <span class="check-note">雪靴建議買大半號以便穿厚羊毛襪；巴黎日行 1.5 萬步需舒適波鞋。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-5" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">美利奴羊毛厚襪 (4–5 雙) · 切忌純棉襪</span>
-              <span class="check-note">純棉襪吸汗後在零下環境會令腳趾凍僵。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-6" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">觸控防風手套、蓋耳毛帽、圍巾、太陽眼鏡 (防雪盲)</span>
-              <span class="check-note">三月底白雪反光極強，晴天外出必備太陽眼鏡；觸控手套方便拍極光。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-7" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">暖暖包 (貼式＋手握式，約 15–20 個)</span>
-              <span class="check-note">貼在鞋墊下、後腰及<strong>手機背面（防止 iPhone 低溫瞬間掉電關機）</strong>。</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-8" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">泳衣 ＋ 輕便防滑拖鞋（木屋桑拿衝雪地降溫用）</span>
-            </span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" data-store="pack-9" onchange="saveChecks()">
-            <span class="check-text">
-              <span class="check-title">3/31 生日晚餐 Smart Casual 穿搭 (1 套)</span>
-            </span>
-          </label>
-        </div>
-      </div>
+                        ${renderLocationPills(ev.locations, region)}
+                    </div>
+                </div>
+            `;
+        }
 
-    </section>
+        // 過濾單個事件是否符合搜尋與類別
+        function matchesFilter(ev) {
+            if (currentCategoryFilter !== 'ALL' && ev.category !== currentCategoryFilter) {
+                return false;
+            }
+            if (currentSearchQuery.trim() !== '') {
+                const q = currentSearchQuery.toLowerCase();
+                const inTitle = ev.title?.toLowerCase().includes(q);
+                const inDesc = ev.description?.toLowerCase().includes(q);
+                const inBadge = ev.transportBadge?.toLowerCase().includes(q);
+                const inDetail = ev.transportDetail?.toLowerCase().includes(q);
+                const inLoc = ev.locations?.some(l => l.name.toLowerCase().includes(q) || l.query.toLowerCase().includes(q));
+                return inTitle || inDesc || inBadge || inDetail || inLoc;
+            }
+            return true;
+        }
 
-  </main>
+        // 渲染主時間軸
+        function renderItinerary() {
+            const container = document.getElementById('itinerary-container');
+            const emptyState = document.getElementById('empty-state');
+            let renderedCount = 0;
 
-  <div id="toast" class="toast"></div>
+            const html = itineraryData
+                .filter(day => currentDayFilter === 'ALL' || day.id === currentDayFilter)
+                .map(day => {
+                    const isNordic = day.region === 'nordic';
+                    const isHK = day.region === 'hongkong';
+                    const headerGradient = isNordic
+                        ? 'bg-gradient-to-r from-nordic-night via-nordic-ice to-teal-900'
+                        : (isHK ? 'bg-gradient-to-r from-slate-800 to-slate-700' : 'bg-gradient-to-r from-paris-navy via-paris-slate to-slate-800');
+                    const badgeClass = isNordic
+                        ? 'bg-emerald-400/20 text-emerald-200 border-emerald-300/30'
+                        : 'bg-amber-400/20 text-amber-200 border-amber-300/30';
 
-  <script>
-    const CHECK_STORAGE_KEY = 'trip_2027_checks_v1';
-    const GIFTS_STORAGE_KEY = 'trip_2027_gifts_v1';
+                    // 特殊日：3月28日 雙線分流
+                    if (day.isSplitDay) {
+                        const sharedFiltered = day.sharedEvents.filter(matchesFilter);
+                        const routeAFiltered = day.splitRoutes.routeA.events.filter(matchesFilter);
+                        const routeBFiltered = day.splitRoutes.routeB.events.filter(matchesFilter);
 
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                        if (sharedFiltered.length === 0 && routeAFiltered.length === 0 && routeBFiltered.length === 0) {
+                            return '';
+                        }
+                        renderedCount++;
 
-      document.getElementById(tabId).classList.add('active');
-      document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+                        const currentRouteObj = day.splitRoutes[activeSplitRoute];
+                        const currentRouteEvents = activeSplitRoute === 'routeA' ? routeAFiltered : routeBFiltered;
 
-      const jumpBar = document.getElementById('date-jump-bar');
-      jumpBar.style.display = (tabId === 'tab-itinerary') ? 'flex' : 'none';
+                        return `
+                            <article id="${day.id}" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden scroll-mt-32">
+                                <div class="${headerGradient} px-5 py-4 text-white">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-200">${day.dateFull}</span>
+                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${day.cityBadge}</span>
+                                    </div>
+                                    <h3 class="text-lg sm:text-xl font-bold">${day.title}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">${day.summary}</p>
+                                </div>
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+                                <div class="p-5 sm:p-6 bg-slate-50/40">
+                                    <!-- 共同行程 -->
+                                    ${sharedFiltered.length > 0 ? `
+                                        <div class="mb-6">
+                                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                                                <span>🤝</span> 兩人同行早段行程
+                                            </div>
+                                            ${sharedFiltered.map(ev => renderEventItem(ev, day.region)).join('')}
+                                        </div>
+                                    ` : ''}
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
+                                    <!-- 雙線分流切換器 -->
+                                    <div class="bg-white rounded-2xl border-2 border-amber-200/80 p-4 sm:p-5 shadow-xs">
+                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                                            <div>
+                                                <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">10:15 正式分流 ‧ 點擊切換路線</span>
+                                                <h4 class="text-base font-bold text-slate-900 mt-0.5">${currentRouteObj.label}</h4>
+                                                <p class="text-xs text-slate-500">${currentRouteObj.subtitle}</p>
+                                            </div>
+                                            <div class="flex rounded-xl bg-slate-100 p-1 shrink-0">
+                                                <button onclick="switchSplitRoute('routeA')"
+                                                        class="px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${activeSplitRoute === 'routeA' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                                                    💍 路線 A：城堡婚禮
+                                                </button>
+                                                <button onclick="switchSplitRoute('routeB')"
+                                                        class="px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${activeSplitRoute === 'routeB' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                                                    🛍️ 路線 B：瑪黑掃貨
+                                                </button>
+                                            </div>
+                                        </div>
 
-    function loadChecks() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || '{}');
-        document.querySelectorAll('input[data-store]').forEach(cb => {
-          cb.checked = !!saved[cb.dataset.store];
+                                        <div>
+                                            ${currentRouteEvents.length > 0
+                                                ? currentRouteEvents.map(ev => renderEventItem(ev, day.region)).join('')
+                                                : '<p class="text-xs text-slate-500 py-4 text-center">此分流路線中無符合目前篩選條件的項目，請切換另一路線或清除篩選。</p>'
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    }
+
+                    // 特殊日：3月31日 北極圈生日晚餐雙方案
+                    if (day.isBirthdayDay) {
+                        const baseFiltered = day.events.filter(matchesFilter);
+                        const afterFiltered = matchesFilter(day.afterBirthdayEvent) ? [day.afterBirthdayEvent] : [];
+                        const optObj = day.birthdayOptions[activeBirthdayOption];
+                        const optMatches = matchesFilter({
+                            category: 'food',
+                            title: optObj.label,
+                            description: optObj.description,
+                            locations: optObj.locations
+                        });
+
+                        if (baseFiltered.length === 0 && afterFiltered.length === 0 && !optMatches) {
+                            return '';
+                        }
+                        renderedCount++;
+
+                        return `
+                            <article id="${day.id}" class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden scroll-mt-32">
+                                <div class="${headerGradient} px-5 py-4 text-white">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-200">${day.dateFull}</span>
+                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${day.cityBadge}</span>
+                                    </div>
+                                    <h3 class="text-lg sm:text-xl font-bold">${day.title}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">${day.summary}</p>
+                                </div>
+
+                                <div class="p-5 sm:p-6 bg-slate-50/40 space-y-6">
+                                    <div>
+                                        ${baseFiltered.map(ev => renderEventItem(ev, day.region)).join('')}
+                                    </div>
+
+                                    <!-- 生日晚餐雙方案切換卡片 -->
+                                    ${optMatches ? `
+                                        <div class="bg-gradient-to-br from-emerald-50/80 via-white to-amber-50/60 rounded-2xl border-2 border-emerald-300/80 p-4 sm:p-5 shadow-xs">
+                                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-emerald-100">
+                                                <div>
+                                                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                                                        🎂 19:30 - 21:30 北極圈生日晚餐（雙方案任選）
+                                                    </span>
+                                                    <h4 class="text-base font-bold text-slate-900 mt-0.5">${optObj.label}</h4>
+                                                    <p class="text-xs text-slate-500">${optObj.subtitle}</p>
+                                                </div>
+                                                <div class="flex rounded-xl bg-slate-100 p-1 shrink-0">
+                                                    <button onclick="switchBirthdayOption('optionA')"
+                                                            class="px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${activeBirthdayOption === 'optionA' ? 'bg-nordic-teal text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                                                        🕯️ 方案 A：燭光大餐
+                                                    </button>
+                                                    <button onclick="switchBirthdayOption('optionB')"
+                                                            class="px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${activeBirthdayOption === 'optionB' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                                                        🥂 方案 B：木屋私房宴
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${optObj.description}</p>
+                                            ${renderLocationPills(optObj.locations, 'nordic')}
+                                        </div>
+                                    ` : ''}
+
+                                    ${afterFiltered.length > 0 ? `
+                                        <div>
+                                            ${afterFiltered.map(ev => renderEventItem(ev, day.region)).join('')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </article>
+                        `;
+                    }
+
+                    // 一般日期渲染
+                    const filteredEvents = day.events.filter(matchesFilter);
+                    if (filteredEvents.length === 0) return '';
+                    renderedCount++;
+
+                    return `
+                        <article id="${day.id}" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden scroll-mt-32">
+                            <div class="${headerGradient} px-5 py-4 text-white">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-xs font-bold uppercase tracking-wider ${isNordic ? 'text-emerald-200' : 'text-amber-200'}">${day.dateFull}</span>
+                                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${day.cityBadge}</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold">${day.title}</h3>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-1">${day.summary}</p>
+                            </div>
+                            <div class="p-5 sm:p-6 bg-slate-50/40">
+                                ${filteredEvents.map(ev => renderEventItem(ev, day.region)).join('')}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+            container.innerHTML = html;
+            if (renderedCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 4. 互動事件處理函式
+        // ==========================================
+        function selectDayFilter(dayId) {
+            currentDayFilter = dayId;
+            document.querySelectorAll('.day-tab').forEach(btn => {
+                if (btn.dataset.day === dayId) {
+                    btn.className = 'day-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white shadow-sm transition cursor-pointer';
+                } else {
+                    btn.className = 'day-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer';
+                }
+            });
+            renderItinerary();
+        }
+
+        function selectCategoryFilter(cat) {
+            currentCategoryFilter = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition cursor-pointer';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer';
+                }
+            });
+            renderItinerary();
+        }
+
+        function switchSplitRoute(routeKey) {
+            activeSplitRoute = routeKey;
+            renderItinerary();
+        }
+
+        function switchBirthdayOption(optionKey) {
+            activeBirthdayOption = optionKey;
+            renderItinerary();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            currentSearchQuery = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderItinerary();
+        }
+
+        function resetAllFilters() {
+            clearSearch();
+            selectDayFilter('ALL');
+            selectCategoryFilter('ALL');
+        }
+
+        // 監聽搜尋輸入與滾動
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value;
+            const clearBtn = document.getElementById('clear-search');
+            if (currentSearchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderItinerary();
         });
-      } catch (e) {}
-      updateSouvenirCount();
-    }
 
-    function saveChecks() {
-      try {
-        const state = {};
-        document.querySelectorAll('input[data-store]').forEach(cb => {
-          state[cb.dataset.store] = cb.checked;
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-to-top');
+            if (window.scrollY > 500) {
+                btn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                btn.classList.add('opacity-0', 'pointer-events-none');
+            }
         });
-        localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-      updateSouvenirCount();
-    }
 
-    function updateSouvenirCount() {
-      const fixed = document.querySelectorAll('#tab-souvenirs input[data-store]');
-      const custom = getCustomGifts();
-      const total = fixed.length + custom.length;
-      let done = 0;
-      fixed.forEach(cb => { if (cb.checked) done++; });
-      custom.forEach(g => { if (g.done) done++; });
-      const counter = document.getElementById('souvenir-count');
-      if (counter) counter.textContent = `${done} / ${total} 已購`;
-    }
-
-    function getCustomGifts() {
-      try {
-        return JSON.parse(localStorage.getItem(GIFTS_STORAGE_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveCustomGifts(list) {
-      try {
-        localStorage.setItem(GIFTS_STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {}
-      renderCustomGifts();
-      updateSouvenirCount();
-    }
-
-    function addGift() {
-      const whoInput = document.getElementById('gift-who');
-      const whatInput = document.getElementById('gift-what');
-      const who = whoInput.value.trim();
-      const what = whatInput.value.trim();
-
-      if (!who && !what) {
-        showToast('請輸入送禮對象或禮物名稱');
-        return;
-      }
-
-      const list = getCustomGifts();
-      list.push({
-        id: Date.now(),
-        who: who || '未指定對象',
-        what: what || '待定禮物',
-        done: false
-      });
-
-      whoInput.value = '';
-      whatInput.value = '';
-      saveCustomGifts(list);
-      showToast('已加入禮物清單');
-    }
-
-    function toggleGift(id) {
-      const list = getCustomGifts().map(g => g.id === id ? { ...g, done: !g.done } : g);
-      saveCustomGifts(list);
-    }
-
-    function deleteGift(id) {
-      const list = getCustomGifts().filter(g => g.id !== id);
-      saveCustomGifts(list);
-      showToast('已刪除禮物項目');
-    }
-
-    function renderCustomGifts() {
-      const container = document.getElementById('custom-gifts-container');
-      const list = getCustomGifts();
-      if (list.length === 0) {
-        container.innerHTML = '<div style="text-align:center;font-size:0.84rem;color:#94A3B8;padding:12px;">尚未新增自訂禮物，可在上方輸入框記錄要買給親友的禮物。</div>';
-        return;
-      }
-      container.innerHTML = list.map(g => `
-        <div class="custom-gift-item">
-          <label style="display:flex;align-items:center;gap:10px;flex:1;cursor:pointer;">
-            <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleGift(${g.id})" style="width:18px;height:18px;accent-color:#1D4ED8;">
-            <span style="font-size:0.92rem;${g.done ? 'text-decoration:line-through;color:#94A3B8;' : 'color:#0F172A;'}">
-              <strong>${escapeHtml(g.who)}</strong>：${escapeHtml(g.what)}
-            </span>
-          </label>
-          <button class="del-btn" onclick="deleteGift(${g.id})" title="刪除">✕</button>
-        </div>
-      `).join('');
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadChecks();
-      renderCustomGifts();
-    });
-  </script>
+        // 初始化渲染
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTickets();
+            renderDayFilterBar();
+            renderItinerary();
+        });
+    </script>
 </body>
 </html>
